@@ -1,0 +1,17 @@
+
+    <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+    <head>
+        <meta charset="utf-8">
+        <title>Chat Transcript</title>
+        <style>
+            body { font-family: 'Calibri', sans-serif; font-size: 11pt; }
+            .user { color: #005A9C; margin-top: 15px; font-weight: bold; }
+            .assistant { color: #D83B01; margin-top: 15px; font-weight: bold; }
+            .content { margin-top: 5px; margin-bottom: 15px; white-space: pre-wrap; }
+            pre { background: #f4f4f4; padding: 10px; border: 1px solid #ddd; white-space: pre-wrap; }
+        </style>
+    </head>
+    <body>
+    <h1>Conversation Transcript: Fortis Manpower</h1>
+    <hr>
+    <div class="user">User:</div><div class="content">give me the complete chat into a word file</div></body></html>

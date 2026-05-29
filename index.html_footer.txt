@@ -1,0 +1,13 @@
+                    form.reset();
+                } else {
+                    status.textContent = result.error || 'Transmission Failed.';
+                    status.style.color = '#ff4545';
+                }
+            } catch (error) {
+                status.textContent = 'Server Connectivity Offline.';
+                status.style.color = '#ff4545';
+            }
+        });
+    </script>
+</body>
+</html>

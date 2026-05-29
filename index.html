@@ -1,0 +1,3275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortis Manpower | Sourcing Leadership for Bengaluru-Hosur Manufacturing</title>
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: oklch(98.5% 0.004 240); /* Soft light gray/white */
+            --bg-deep: oklch(96.5% 0.005 240);
+            --surface: oklch(100% 0 0 / 0.65); /* Frosted white glass */
+            --fg: oklch(15% 0.015 240); /* Deep charcoal text */
+            --text-primary: var(--fg);
+            --muted: oklch(50% 0.01 240); /* Slate gray */
+            --text-secondary: var(--muted);
+            --border: oklch(0% 0 0 / 0.08); /* Soft hairline dark border */
+            --glass-border: var(--border);
+            --accent: oklch(58% 0.16 205); /* Electric Teal/Cyan for light theme */
+            --accent-purple: oklch(55% 0.18 285); /* Premium Violet */
+            --glow-1: oklch(90% 0.1 280 / 0.15); 
+            --glow-2: oklch(92% 0.08 200 / 0.15);
+            --serif-font: 'Playfair Display', serif;
+            --sans-font: 'Inter', sans-serif;
+            --transition-smooth: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-medium: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            --glass-blur: blur(24px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; 
+        }
+
+        html {
+            scroll-behavior: initial;
+        }
+
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
+        .lenis.lenis-scrolling iframe {
+            pointer-events: none;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            font-family: var(--sans-font);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-deep);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--muted);
+        }
+
+        /* Liquid Background Atmosphere */
+        .liquid-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: var(--bg);
+            overflow: hidden;
+            filter: url(#liquid-distort);
+            pointer-events: none;
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+        }
+
+        .liquid-glow {
+            position: absolute;
+            width: 90vw;
+            height: 90vw;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.45;
+            animation: drift 25s infinite alternate ease-in-out;
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+        }
+
+        .glow-1 { background: var(--glow-1); top: -20%; left: -10%; }
+        .glow-2 { background: var(--glow-2); bottom: -20%; right: -10%; animation-delay: -8s; }
+        .glow-3 { 
+            background: var(--accent); 
+            width: 45vw; height: 45vw; 
+            top: 35%; left: 25%; 
+            opacity: 0.05;
+            animation: drift 35s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            50% { transform: translate(12%, 8%) rotate(25deg) scale(1.15); }
+            100% { transform: translate(-8%, 12%) rotate(-25deg) scale(0.9); }
+        }
+
+        /* Custom Cursors */
+        .cursor-follower {
+            position: fixed;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            mix-blend-mode: difference;
+            transition: transform 0.08s ease-out, opacity 0.3s ease;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+        }
+
+        .cursor-glow {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 65%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            transition: transform 0.15s ease-out, opacity 0.3s ease;
+        }
+
+        /* Frosted Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            background: rgba(245, 245, 247, 0.4);
+            backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition-medium);
+        }
+
+        .logo-area {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-family: var(--serif-font);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .logo-sub {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-top: -2px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-item {
+            padding: 0.5rem 0;
+        }
+
+        .nav-link {
+            position: relative;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition-medium);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: var(--transition-medium);
+        }
+
+        .nav-item:hover .nav-link {
+            color: var(--text-primary);
+        }
+
+        .nav-item:hover .nav-link::after {
+            width: 100%;
+        }
+
+        /* Megamenu Panel Structure */
+        .megamenu {
+            position: absolute;
+            top: 100%;
+            left: 5%;
+            width: 90%;
+            background: var(--surface);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 24px 24px;
+            padding: 3rem;
+            display: grid;
+            grid-template-columns: 1.1fr 2.9fr;
+            gap: 4rem;
+            opacity: 0;
+            transform: translateY(10px) scale(0.98);
+            filter: blur(4px);
+            pointer-events: none;
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 999;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+        }
+
+        .nav-item:hover .megamenu {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+            pointer-events: auto;
+        }
+
+        .megamenu-left {
+            border-right: 1px solid var(--border);
+            padding-right: 3rem;
+        }
+
+        .megamenu-left h3 {
+            font-family: var(--serif-font);
+            font-size: 2.5rem;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .megamenu-left p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .megamenu-right {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .megamenu-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: var(--transition-medium);
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        .megamenu-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.99);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .megamenu-card-img {
+            width: 100%;
+            height: 100px;
+            border-radius: 8px;
+            object-fit: cover;
+            opacity: 0.65;
+            transition: var(--transition-medium);
+        }
+
+        .megamenu-card:hover .megamenu-card-img {
+            opacity: 0.95;
+        }
+
+        .megamenu-card h4 {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .megamenu-card p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Top-Right Navigation CTAs */
+        .header-ctas {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .cta-btn {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 100px;
+            font-weight: 600;
+            transition: var(--transition-medium);
+        }
+
+        .cta-contact {
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            background: transparent;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-contact:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .cta-entry {
+            background: var(--text-primary);
+            color: var(--bg);
+            border: 1px solid var(--text-primary);
+        }
+
+        .cta-entry:hover {
+            background: #000;
+            color: #fff;
+            transform: scale(1.03);
+        }
+
+        /* Hero / First View Section */
+        .hero-section {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5%;
+            overflow: hidden;
+        }
+
+        .hero-intro {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-deep);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+
+        .hero-intro.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.05);
+        }
+
+        .intro-title-wrap {
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .intro-title {
+            font-family: var(--serif-font);
+            font-size: clamp(3rem, 7vw, 6rem);
+            font-weight: 400;
+            line-height: 1.1;
+            text-align: center;
+            transform: translateY(100%);
+            animation: slideUpTitle 1.5s forwards cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+            color: var(--text-primary);
+        }
+
+        @keyframes slideUpTitle {
+            to { transform: translateY(0); }
+        }
+
+        .skip-btn {
+            position: absolute;
+            bottom: 4rem;
+            right: 5%;
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 0.6rem 1.5rem;
+            border-radius: 100px;
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            transition: var(--transition-medium);
+            z-index: 101;
+        }
+
+        .skip-btn:hover {
+            border-color: var(--text-primary);
+            color: var(--text-primary);
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            width: 100%;
+            max-width: 1400px;
+            align-items: center;
+            gap: 4rem;
+            z-index: 10;
+            margin-top: 4rem;
+        }
+
+        .hero-text h1 {
+            font-family: var(--serif-font);
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text h1 span {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .hero-text p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 550px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        /* Floating Clouds in Hero background (fixed class names) */
+        .hero-clouds {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+            opacity: 0.4;
+            color: oklch(90% 0.005 240);
+        }
+
+        .cloud {
+            position: absolute;
+            opacity: 0.65;
+            animation: floatCloud linear infinite;
+        }
+
+        .cloud-1 { top: 12%; width: 280px; height: 140px; animation-duration: 42s; }
+        .cloud-2 { top: 28%; width: 180px; height: 90px; animation-duration: 62s; animation-delay: -8s; }
+        .cloud-3 { top: 6%; width: 230px; height: 115px; animation-duration: 52s; animation-delay: -22s; }
+
+        @keyframes floatCloud {
+            0% { transform: translateX(-120%); }
+            100% { transform: translateX(100vw); }
+        }
+
+        /* Blueprint Interactive Graphic */
+        .blueprint-container {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            backdrop-filter: var(--glass-blur);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+        }
+
+        .blueprint-wrapper {
+            position: relative;
+            width: 90%;
+            height: 90%;
+            aspect-ratio: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .blueprint-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            stroke: rgba(0, 0, 0, 0.12);
+            stroke-width: 1.2;
+            fill: none;
+        }
+
+        /* Self-drawing blueprint line paths */
+        .blueprint-svg path, .blueprint-svg line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawBlueprint 4s forwards cubic-bezier(0.16, 1, 0.3, 1) 0.5s;
+        }
+
+        @keyframes drawBlueprint {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .blueprint-hotspot {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            width: 32px;
+            height: 32px;
+            z-index: 20;
+        }
+
+        .blueprint-hotspot-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--bg);
+            transition: var(--transition-medium);
+            animation: pulse-hotspot 2s infinite;
+        }
+
+        .blueprint-hotspot:hover .blueprint-hotspot-inner {
+            background: var(--text-primary);
+            transform: scale(1.2);
+            animation: none;
+        }
+
+        @keyframes pulse-hotspot {
+            0% { box-shadow: 0 0 0 0 oklch(58% 0.16 205 / 0.6); }
+            70% { box-shadow: 0 0 0 12px oklch(58% 0.16 205 / 0); }
+            100% { box-shadow: 0 0 0 0 oklch(58% 0.16 205 / 0); }
+        }
+
+        .blueprint-tooltip {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) translateY(5px);
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-medium);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+        }
+
+        .blueprint-hotspot:hover .blueprint-tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Scroll Reveal Reveal classes (integrated with GSAP for smooth hardware accel) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            will-change: transform, opacity;
+        }
+
+        /* Kinetic Scrolling Ticker */
+        .ticker-container {
+            width: 100vw;
+            overflow: hidden;
+            background: var(--bg-deep);
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .ticker-text {
+            display: inline-block;
+            font-family: var(--serif-font);
+            font-size: clamp(3rem, 10vw, 7.5rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(0,0,0,0.06);
+            animation: marquee 25s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
+        /* 10 Verticals Section */
+        .verticals-section {
+            padding: 10rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .verticals-header {
+            margin-bottom: 5rem;
+        }
+
+        .verticals-header h2 {
+            font-family: var(--serif-font);
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .verticals-header h2 span {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .verticals-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+
+        .verticals-layout {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .verticals-nav {
+            position: sticky;
+            top: 120px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            border-left: 1px solid var(--border);
+            padding-left: 2rem;
+        }
+
+        .verticals-nav-item {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition-medium);
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .verticals-nav-item span {
+            font-family: var(--serif-font);
+            font-size: 1.4rem;
+            color: var(--border);
+            transition: var(--transition-medium);
+        }
+
+        .verticals-nav-item.active {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .verticals-nav-item.active span {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .verticals-nav-item::before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0;
+            transition: var(--transition-medium);
+        }
+
+        .verticals-nav-item.active::before {
+            opacity: 1;
+        }
+
+        .verticals-content {
+            display: flex;
+            flex-direction: column;
+            gap: 6rem;
+        }
+
+        .vertical-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 3.5rem;
+            backdrop-filter: var(--glass-blur);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            min-height: 480px;
+            align-items: center;
+            transition: var(--transition-medium);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+        }
+
+        .vertical-card:hover {
+            border-color: rgba(0,0,0,0.18);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.04);
+        }
+
+        .vertical-card-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .vertical-card-num {
+            font-family: var(--serif-font);
+            font-size: 4rem;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .vertical-card-title {
+            font-family: var(--serif-font);
+            font-size: 2.2rem;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .vertical-card-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .vertical-card-roles {
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .vertical-card-roles h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--muted);
+            margin-bottom: 0.8rem;
+        }
+
+        .vertical-card-roles ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .vertical-card-roles li {
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .vertical-card-roles li::before {
+            content: '→';
+            color: var(--accent);
+        }
+
+        .vertical-card-media {
+            width: 100%;
+            height: 100%;
+            min-height: 280px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .vertical-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.75;
+            transition: var(--transition-smooth);
+        }
+
+        .vertical-card:hover .vertical-card-img {
+            opacity: 0.95;
+            transform: scale(1.05);
+        }
+
+        /* Placements Case Section */
+        .cases-section {
+            padding: 10rem 5%;
+            background: var(--bg-deep);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cases-layout {
+            display: grid;
+            grid-template-columns: 0.7fr 1.3fr;
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .cases-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .cases-text h2 {
+            font-family: var(--serif-font);
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        .cases-text p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .cases-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .arrow-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            transition: var(--transition-medium);
+        }
+
+        .arrow-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .cases-carousel-container {
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .cases-carousel {
+            display: flex;
+            gap: 2rem;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+
+        .case-card {
+            flex: 0 0 calc(50% - 1rem);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            backdrop-filter: var(--glass-blur);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            justify-content: space-between;
+            min-height: 380px;
+            transition: var(--transition-medium);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.02);
+        }
+
+        .case-card:hover {
+            border-color: rgba(0,0,0,0.18);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        .case-card-top {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .case-tag {
+            align-self: flex-start;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 0.3rem 0.8rem;
+            border-radius: 100px;
+        }
+
+        .case-title {
+            font-family: var(--serif-font);
+            font-size: 1.6rem;
+            font-weight: 400;
+            line-height: 1.3;
+        }
+
+        .case-meta {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .case-meta strong {
+            color: var(--text-primary);
+        }
+
+        .case-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .case-placed-at {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--muted);
+        }
+
+        .case-arrow {
+            font-size: 1.2rem;
+            color: var(--accent);
+            transition: var(--transition-medium);
+        }
+
+        .case-card:hover .case-arrow {
+            transform: translateX(5px);
+        }
+
+        /* Technique Loop Section */
+        .technique-section {
+            padding: 10rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .technique-layout {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .technique-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .technique-text h2 {
+            font-family: var(--serif-font);
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        .technique-text p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .technique-loop-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            height: 480px;
+            overflow: hidden;
+            position: relative;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .technique-loop-container::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, var(--bg) 0%, transparent 15%, transparent 85%, var(--bg) 100%);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .technique-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            will-change: transform;
+        }
+
+        .column-up {
+            animation: loopScrollUp 25s linear infinite;
+        }
+
+        .column-down {
+            animation: loopScrollDown 25s linear infinite;
+        }
+
+        @keyframes loopScrollUp {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        @keyframes loopScrollDown {
+            0% { transform: translateY(-50%); }
+            100% { transform: translateY(0); }
+        }
+
+        .technique-card {
+            width: 100%;
+            height: 220px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+
+        .technique-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.75;
+            transition: var(--transition-medium);
+        }
+
+        .technique-card:hover .technique-card-img {
+            opacity: 0.95;
+            transform: scale(1.05);
+        }
+
+        .technique-card-overlay {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(255,255,255,0.95) 0%, transparent 100%);
+            z-index: 2;
+        }
+
+        .technique-card h4 {
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .technique-card p {
+            font-size: 0.7rem;
+            color: var(--accent);
+            margin-top: 0.2rem;
+        }
+
+        /* About Us & pulsating Bengaluru-Hosur Map */
+        .about-section {
+            padding: 10rem 5%;
+            background: var(--bg-deep);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .about-map-container {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3rem;
+            backdrop-filter: var(--glass-blur);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 520px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+        }
+
+        .india-map {
+            width: 100%;
+            height: 100%;
+        }
+
+        @keyframes highway-pulse {
+            from { stroke-dashoffset: 20; }
+            to { stroke-dashoffset: 0; }
+        }
+        .highway-flow {
+            animation: highway-pulse 6s linear infinite;
+        }
+
+        .map-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            aspect-ratio: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .map-spot {
+            position: absolute;
+            cursor: pointer;
+            z-index: 20;
+            transform: translate(-50%, -50%);
+        }
+
+        .spot-inner {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--bg-deep);
+            animation: pulse-spot 1.5s infinite;
+        }
+
+        .map-spot:hover .spot-inner {
+            background: #000;
+            transform: scale(1.3);
+        }
+
+        @keyframes pulse-spot {
+            0% { box-shadow: 0 0 0 0 oklch(58% 0.16 205 / 0.8); }
+            70% { box-shadow: 0 0 0 8px oklch(58% 0.16 205 / 0); }
+            100% { box-shadow: 0 0 0 0 oklch(58% 0.16 205 / 0); }
+        }
+
+        .spot-label {
+            position: absolute;
+            top: 50%;
+            left: calc(100% + 8px);
+            transform: translateY(-50%);
+            font-size: 0.65rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: var(--transition-medium);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .map-spot:hover .spot-label {
+            opacity: 1;
+            transform: translateY(-50%) translateX(2px);
+        }
+
+        /* Localized Bengaluru-Hosur Corridor Map coordinate placements */
+        #spot-peenya { top: 21%; left: 35%; }
+        #spot-bidadi { top: 40%; left: 20%; }
+        #spot-ecity { top: 45%; left: 59%; }
+        #spot-jigani { top: 58%; left: 39%; }
+        #spot-attibele { top: 62%; left: 65%; }
+        #spot-hosur { top: 77.5%; left: 78%; }
+
+        .about-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .about-text h2 {
+            font-family: var(--serif-font);
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-num {
+            font-family: var(--serif-font);
+            font-size: 3rem;
+            color: var(--accent);
+            font-weight: 500;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        /* News Section */
+        .news-section {
+            padding: 10rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .news-layout {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 5rem;
+        }
+
+        .news-header {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .news-header h2 {
+            font-family: var(--serif-font);
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        .news-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.8rem 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: var(--transition-medium);
+        }
+
+        .news-row:hover {
+            transform: translateX(10px);
+        }
+
+        .news-row-left {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .news-date {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+        }
+
+        .news-category {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: 1px solid var(--border);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            color: var(--text-secondary);
+            transition: var(--transition-medium);
+        }
+
+        .news-row:hover .news-category {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .news-title {
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        .news-arrow {
+            font-size: 1.2rem;
+            color: var(--border);
+            transition: var(--transition-medium);
+        }
+
+        .news-row:hover .news-arrow {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        /* Recruit Section */
+        .recruit-section {
+            position: relative;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(245, 245, 247, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .recruit-bg-img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: 0.45;
+            z-index: 1;
+            transform: scale(1.05);
+            animation: zoomBg 30s infinite alternate ease-in-out;
+        }
+
+        @keyframes zoomBg {
+            to { transform: scale(1); }
+        }
+
+        .recruit-content {
+            z-index: 10;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            padding: 0 5%;
+        }
+
+        .recruit-banner {
+            font-family: var(--serif-font);
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 1;
+            letter-spacing: -2px;
+            color: transparent;
+            -webkit-text-stroke: 1.2px rgba(0, 0, 0, 0.2);
+        }
+
+        .recruit-message {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        /* Crosstalk Roundtable Section */
+        .crosstalk-section {
+            padding: 10rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .crosstalk-header {
+            margin-bottom: 5rem;
+            text-align: center;
+        }
+
+        .crosstalk-header h2 {
+            font-family: var(--serif-font);
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .crosstalk-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .crosstalk-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .crosstalk-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3.5rem;
+            backdrop-filter: var(--glass-blur);
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            transition: var(--transition-medium);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+        }
+
+        .crosstalk-card:hover {
+            border-color: rgba(0,0,0,0.18);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+        }
+
+        .crosstalk-img-wrapper {
+            width: 100%;
+            height: 280px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .crosstalk-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: var(--transition-smooth);
+        }
+
+        .crosstalk-card:hover .crosstalk-img {
+            opacity: 0.95;
+            transform: scale(1.03);
+        }
+
+        .crosstalk-num {
+            font-family: var(--serif-font);
+            font-size: 1.2rem;
+            color: var(--accent);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .crosstalk-title {
+            font-family: var(--serif-font);
+            font-size: 2rem;
+            font-weight: 400;
+            line-height: 1.25;
+        }
+
+        .crosstalk-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* 3-Step Application Wizard Portal Section */
+        .apply-section {
+            padding: 10rem 5%;
+            background: var(--bg-deep);
+            border-top: 1px solid var(--border);
+        }
+
+        .apply-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .apply-container h2 {
+            font-family: var(--serif-font);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .apply-container p {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 4rem;
+        }
+
+        /* Wizard Steps Progress */
+        .wizard-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .wizard-steps::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--border);
+            z-index: 1;
+        }
+
+        .wizard-progress-bar {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            height: 1px;
+            background: var(--accent);
+            z-index: 2;
+            width: 0%;
+            transition: var(--transition-medium);
+        }
+
+        .wizard-step {
+            position: relative;
+            z-index: 10;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-deep);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            transition: var(--transition-medium);
+        }
+
+        .wizard-step.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 15px oklch(58% 0.16 205 / 0.15);
+            background: var(--surface);
+        }
+
+        .wizard-step.completed {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .wizard-step-label {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.65rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .wizard-step.active .wizard-step-label {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Form Wizard Steps */
+        .form-step {
+            display: none;
+            animation: stepFadeIn 0.5s forwards cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .form-step.active {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @keyframes stepFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+        }
+
+        input, select {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.02);
+            border: 1px solid var(--border);
+            padding: 1.1rem;
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: var(--sans-font);
+            font-size: 0.9rem;
+            transition: var(--transition-medium);
+            color-scheme: light;
+        }
+
+        input[type="file"] {
+            padding: 0.9rem;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(0, 0, 0, 0.04);
+        }
+
+        select option {
+            background-color: #ffffff;
+            color: var(--text-primary);
+        }
+
+        .wizard-nav-buttons {
+            grid-column: span 2;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            gap: 2rem;
+        }
+
+        .wizard-btn {
+            padding: 1.1rem 2.8rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition-medium);
+            border: none;
+        }
+
+        .wizard-btn-prev {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .wizard-btn-prev:hover {
+            border-color: var(--text-primary);
+        }
+
+        .wizard-btn-next {
+            background: var(--text-primary);
+            color: var(--bg);
+            margin-left: auto;
+        }
+
+        .wizard-btn-next:hover {
+            background: #000;
+            color: #fff;
+            transform: scale(1.02);
+        }
+
+        #form-status {
+            grid-column: span 2;
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+            min-height: 1.5rem;
+        }
+
+        /* Custom Blueprint Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 8rem 5% 4rem;
+            position: relative;
+            background: linear-gradient(to top, rgba(240, 240, 242, 1) 0%, rgba(245, 245, 247, 0.5) 100%);
+            overflow: hidden;
+        }
+
+        .footer-blueprint-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 250px;
+            opacity: 0.05;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .footer-layout {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .footer-address {
+            font-style: normal;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .footer-address h4 {
+            color: var(--text-primary);
+            font-size: 1.05rem;
+        }
+
+        .footer-address a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .footer-sns {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .sns-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: var(--transition-medium);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sns-link:hover {
+            color: var(--accent);
+        }
+
+        .sns-link::before {
+            content: '●';
+            font-size: 0.5rem;
+            color: var(--accent);
+        }
+
+        .footer-sitemap {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .sitemap-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sitemap-col h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--muted);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.8rem;
+        }
+
+        .sitemap-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .sitemap-col a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition-medium);
+        }
+
+        .sitemap-col a:hover {
+            color: var(--text-primary);
+            padding-left: 3px;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 6rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-bottom-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition-medium);
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Detail Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(245, 245, 247, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 10000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 3.5rem;
+            border-radius: 20px;
+            max-width: 680px;
+            width: 90%;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            font-size: 2.2rem;
+            color: var(--text-secondary);
+            background: none;
+            border: none;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        .modal-title {
+            font-family: var(--serif-font);
+            font-size: 2.5rem;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .modal-body {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .modal-cta {
+            align-self: flex-start;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 992px) {
+            .megamenu {
+                display: none !important;
+            }
+            .hero-layout {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .verticals-layout {
+                grid-template-columns: 1fr;
+            }
+            .verticals-nav {
+                display: none;
+            }
+            .vertical-card {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+            }
+            .cases-layout {
+                grid-template-columns: 1fr;
+            }
+            .case-card {
+                flex: 0 0 100%;
+            }
+            .technique-layout {
+                grid-template-columns: 1fr;
+            }
+            .about-layout {
+                grid-template-columns: 1fr;
+            }
+            .news-layout {
+                grid-template-columns: 1fr;
+            }
+            .crosstalk-grid {
+                grid-template-columns: 1fr;
+            }
+            .apply-form {
+                grid-template-columns: 1fr;
+            }
+            .form-step.active {
+                grid-template-columns: 1fr;
+            }
+            .footer-layout {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+            .footer-sitemap {
+                grid-template-columns: 1fr;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SVG Distort Filters for Liquid BG -->
+    <svg style="position: absolute; width: 0; height: 0;" width="0" height="0" version="1.1" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <filter id="liquid-distort">
+                <feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="3" result="noise" seed="2" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="40" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- Liquid Background Elements -->
+    <div class="liquid-container">
+        <div class="liquid-glow glow-1"></div>
+        <div class="liquid-glow glow-2"></div>
+        <div class="liquid-glow glow-3"></div>
+    </div>
+
+    <!-- Custom Pointer Interactions -->
+    <div class="cursor-follower"></div>
+    <div class="cursor-glow"></div>
+
+    <!-- Frosted Header & Megamenu Dropdowns -->
+    <header>
+        <div class="logo-area">
+            <a href="/" class="logo">FORTIS</a>
+            <div class="logo-sub">Manufacturing Search</div>
+        </div>
+        <nav>
+            <div class="nav-links">
+                <div class="nav-item">
+                    <a href="#about" class="nav-link">Our Firm</a>
+                    <!-- Megamenu Dropdown for Company -->
+                    <div class="megamenu">
+                        <div class="megamenu-left">
+                            <h3>Bengaluru-Hosur Manufacturing Hub</h3>
+                            <p>For over a decade, Fortis Manpower has placed transformational plant operations leadership inside India's premier manufacturing ecosystems.</p>
+                        </div>
+                        <div class="megamenu-right">
+                            <a href="#about" class="megamenu-card">
+                                <img src="assets/ui/firm_about.png" alt="About" class="megamenu-card-img">
+                                <h4>Corridor Credentials</h4>
+                                <p>Our specialization in Bengaluru & Hosur manufacturing hubs.</p>
+                            </a>
+                            <a href="#about" class="megamenu-card">
+                                <img src="assets/ui/industrial_zones.png" alt="Hubs" class="megamenu-card-img">
+                                <h4>Industrial Zones</h4>
+                                <p>Peenya, Bommasandra, Jigani, Attibele, and Hosur details.</p>
+                            </a>
+                            <a href="#crosstalk" class="megamenu-card">
+                                <img src="assets/ui/green_factory.png" alt="ESG" class="megamenu-card-img">
+                                <h4>Green Operations</h4>
+                                <p>Sourcing ESG-compliant factory directors and plant heads.</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="#verticals" class="nav-link">Specialties</a>
+                    <!-- Megamenu Dropdown for Business -->
+                    <div class="megamenu">
+                        <div class="megamenu-left">
+                            <h3>10 Manufacturing Specialties</h3>
+                            <p>Vetting leadership across automotive lines, EV battery packaging, semiconductor assembly, and heavy steel fabrication.</p>
+                        </div>
+                        <div class="megamenu-right">
+                            <a href="#verticals" class="megamenu-card">
+                                <img src="assets/ui/automotive.png" alt="Automotive" class="megamenu-card-img">
+                                <h4>Automotive & EV</h4>
+                                <p>Assembly lines, power transmissions, and EV battery packaging.</p>
+                            </a>
+                            <a href="#verticals" class="megamenu-card">
+                                <img src="assets/ui/precision.png" alt="Precision" class="megamenu-card-img">
+                                <h4>Precision Machining</h4>
+                                <p>CNC tooling design, defense aerospace, and metal casting heads.</p>
+                            </a>
+                            <a href="#verticals" class="megamenu-card">
+                                <img src="assets/ui/dx.png" alt="Factory DX" class="megamenu-card-img">
+                                <h4>Smart Factory DX</h4>
+                                <p>Industrial IoT integration, robotics, and production analytics.</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="#cases" class="nav-link">Placements</a>
+                </div>
+                <div class="nav-item">
+                    <a href="#technique" class="nav-link">Vetting</a>
+                </div>
+                <div class="nav-item">
+                    <a href="#apply" class="nav-link">Careers</a>
+                    <!-- Megamenu Dropdown for Recruit -->
+                    <div class="megamenu">
+                        <div class="megamenu-left">
+                            <h3>Submit Credentials</h3>
+                            <p>Verify your manufacturing track record and join the active search pool for Bengaluru-Hosur mandates.</p>
+                        </div>
+                        <div class="megamenu-right">
+                            <a href="#apply" class="megamenu-card">
+                                <img src="assets/ui/factory_culture.png" alt="Culture" class="megamenu-card-img">
+                                <h4>Factory Culture</h4>
+                                <p>Sourcing operational directors who drive high-efficiency outputs.</p>
+                            </a>
+                            <a href="/portal" class="megamenu-card">
+                                <img src="assets/ui/candidate_portal.png" alt="Portal" class="megamenu-card-img">
+                                <h4>Candidate Dashboard</h4>
+                                <p>Submit certificates, update notice periods, and view mandates.</p>
+                            </a>
+                            <a href="/payment" class="megamenu-card">
+                                <img src="assets/ui/payment_portal.png" alt="Fee" class="megamenu-card-img">
+                                <h4>Payment Portal</h4>
+                                <p>Secure UTR payment verifications for placement fees.</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="header-ctas">
+                <a href="/portal" class="cta-btn cta-contact">Login</a>
+                <a href="#apply" class="cta-btn cta-entry">Submit CV</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section with initial Intro Slide -->
+        <section class="hero-section">
+            <!-- Floating Cloud Vectors in Hero background (fixed class names) -->
+            <div class="hero-clouds">
+                <svg class="cloud cloud-1" viewBox="0 0 150 80" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 20 60 A 20 20 0 0 1 40 30 A 30 30 0 0 1 90 20 A 25 25 0 0 1 120 40 A 20 20 0 0 1 140 60 L 140 70 L 20 70 Z" fill="currentColor"/>
+                </svg>
+                <svg class="cloud cloud-2" viewBox="0 0 150 80" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 20 60 A 20 20 0 0 1 40 30 A 30 30 0 0 1 90 20 A 25 25 0 0 1 120 40 A 20 20 0 0 1 140 60 L 140 70 L 20 70 Z" fill="currentColor"/>
+                </svg>
+                <svg class="cloud cloud-3" viewBox="0 0 150 80" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 20 60 A 20 20 0 0 1 40 30 A 30 30 0 0 1 90 20 A 25 25 0 0 1 120 40 A 20 20 0 0 1 140 60 L 140 70 L 20 70 Z" fill="currentColor"/>
+                </svg>
+            </div>
+
+            <!-- Loading/Introduction Overlay Screen -->
+            <div class="hero-intro" id="hero-intro-screen">
+                <div class="intro-title-wrap">
+                    <div class="intro-title">Fortis Manpower</div>
+                </div>
+                <div class="intro-title-wrap" style="margin-bottom: 4rem;">
+                    <div class="intro-title" style="font-size: clamp(1.2rem, 3vw, 2.2rem); font-family: var(--sans-font); letter-spacing: 4px; text-transform: uppercase; color: var(--accent); animation-delay: 0.6s;">Bengaluru-Hosur Manufacturing Corridor</div>
+                </div>
+                <button class="skip-btn" id="skip-intro-btn">SKIP INTRO</button>
+            </div>
+
+            <div class="hero-layout">
+                <div class="hero-text">
+                    <h1>Sourcing Elite Leaders for <span>Smart Factories & Plants</span></h1>
+                    <p>Exclusive executive search firm for manufacturing conglomerates in the Bengaluru-Hosur industrial corridor, specializing in automotive, electronics EMS, and heavy engineering sectors.</p>
+                    <div class="hero-buttons">
+                        <a href="#apply" class="cta-btn cta-entry" style="padding: 1rem 2.5rem; font-size: 0.85rem;">Join Network</a>
+                        <a href="#verticals" class="cta-btn cta-contact" style="padding: 1rem 2.5rem; font-size: 0.85rem;">Explore Specialties</a>
+                    </div>
+                </div>
+
+                <!-- Interactive Blueprint Graphic in Hero Section -->
+                <div class="blueprint-container">
+                    <div class="blueprint-wrapper">
+                        <!-- 3D Industrial Park Schematic Background -->
+                        <img src="assets/ui/industrial_park_3d.png" alt="Industrial Park 3D Schematic" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 20px; z-index: 1;">
+
+                        <!-- Blueprint Tech HUD Overlay SVG -->
+                        <svg class="blueprint-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; opacity: 0.6; pointer-events: none;">
+                            <defs>
+                                <!-- Blueprint Grid Pattern -->
+                                <pattern id="blueprintGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                    <circle cx="10" cy="10" r="0.5" fill="var(--fg)" opacity="0.08"/>
+                                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--border)" stroke-width="0.25" opacity="0.3"/>
+                                </pattern>
+                            </defs>
+
+                            <!-- Background tech grid overlay -->
+                            <rect width="400" height="400" fill="url(#blueprintGrid)" opacity="0.5"/>
+
+                            <!-- ================= CONTEXT CONNECTIVITY (DX TELEMETRY NETWORK) ================= -->
+                            <!-- Dotted data transmission rays from central control node -->
+                            <line x1="200" y1="130" x2="110" y2="260" stroke="var(--accent)" stroke-width="0.75" stroke-dasharray="3,3" opacity="0.6"/>
+                            <line x1="200" y1="130" x2="280" y2="230" stroke="var(--accent)" stroke-width="0.75" stroke-dasharray="3,3" opacity="0.6"/>
+                            <line x1="200" y1="130" x2="340" y2="250" stroke="var(--accent)" stroke-width="0.75" stroke-dasharray="3,3" opacity="0.6"/>
+
+                            <!-- Outer design details (Crosshairs & Tech specs) -->
+                            <path d="M15,15 L30,15 M15,15 L15,30" stroke="var(--border)" stroke-width="0.5" opacity="0.5"/>
+                            <path d="M385,15 L370,15 M385,15 L385,30" stroke="var(--border)" stroke-width="0.5" opacity="0.5"/>
+                            <path d="M15,385 L30,385 M15,385 L15,370" stroke="var(--border)" stroke-width="0.5" opacity="0.5"/>
+                            <path d="M385,385 L370,385 M385,385 L385,370" stroke="var(--border)" stroke-width="0.5" opacity="0.5"/>
+                            
+                            <text x="25" y="375" fill="var(--muted)" font-size="5" font-family="var(--sans-font)" opacity="0.4">SYS ID: FRT-CAD-991</text>
+                            <text x="375" y="375" fill="var(--muted)" font-size="5" font-family="var(--sans-font)" opacity="0.4" text-anchor="end">SCALE: N.T.S.</text>
+                        </svg>
+
+                        <!-- Interactive Hotspots mapped directly to Verticals modals (fixed keys: automotive, precision, systems, dx) -->
+                        <div class="blueprint-hotspot" style="top: 65%; left: 27.5%;" onclick="openModal('automotive')">
+                            <div class="blueprint-hotspot-inner"></div>
+                            <div class="blueprint-tooltip">Automotive Assembly</div>
+                        </div>
+                        <div class="blueprint-hotspot" style="top: 57.5%; left: 70%;" onclick="openModal('precision')">
+                            <div class="blueprint-hotspot-inner"></div>
+                            <div class="blueprint-tooltip">Robotics & CNC</div>
+                        </div>
+                        <div class="blueprint-hotspot" style="top: 62.5%; left: 85%;" onclick="openModal('systems')">
+                            <div class="blueprint-hotspot-inner"></div>
+                            <div class="blueprint-tooltip">Plant Operations</div>
+                        </div>
+                        <div class="blueprint-hotspot" style="top: 32.5%; left: 50%;" onclick="openModal('dx')">
+                            <div class="blueprint-hotspot-inner"></div>
+                            <div class="blueprint-tooltip">Smart Factory DX</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kinetic Scrolling Marquee Ticker -->
+        <div class="ticker-container">
+            <div class="ticker-text">
+                • BENGALURU • HOSUR • BOMMASANDRA • JIGANI • PEENYA • ATTIBELE • NELAMANGALA • BIDADI • SHOOLAGIRI • BENGALURU • HOSUR • BOMMASANDRA • JIGANI • PEENYA • ATTIBELE • NELAMANGALA
+            </div>
+        </div>
+
+        <!-- 10 Search Verticals Scroll Section -->
+        <section class="verticals-section reveal" id="verticals">
+            <div class="verticals-header">
+                <h2>10 Strategic <span>Manufacturing Specialties</span></h2>
+                <p>Focused recruitment and deep executive mapping across heavy manufacturing, precision tooling, and electronics EMS plants in our specialized corridor.</p>
+            </div>
+
+            <div class="verticals-layout">
+                <!-- Left Sticky vertical index indicator -->
+                <div class="verticals-nav">
+                    <a href="#vert-01" class="verticals-nav-item active" id="nav-vert-01"><span>01</span>Automotive & EV lines</a>
+                    <a href="#vert-02" class="verticals-nav-item" id="nav-vert-02"><span>02</span>Electronics EMS Fab</a>
+                    <a href="#vert-03" class="verticals-nav-item" id="nav-vert-03"><span>03</span>CNC Precision Tooling</a>
+                    <a href="#vert-04" class="verticals-nav-item" id="nav-vert-04"><span>04</span>Smart Factory IoT & DX</a>
+                </div>
+
+                <!-- Right scrolling detailed cards -->
+                <div class="verticals-content">
+                    <!-- Vertical Card 01 -->
+                    <div class="vertical-card reveal" id="vert-01">
+                        <div class="vertical-card-text">
+                            <div class="vertical-card-num">01</div>
+                            <h3 class="vertical-card-title">Automotive Assembly & EV Systems</h3>
+                            <p class="vertical-card-desc">Sourcing leaders who oversee chassis assembly, powertrain engineering, EV battery packaging, and robotic welding lanes in Hosur and Jigani hubs.</p>
+                            <div class="vertical-card-roles">
+                                <h4>Key Placements</h4>
+                                <ul>
+                                    <li>Plant Head - EV Packaging</li>
+                                    <li>VP of Automobile Operations</li>
+                                    <li>Lead Chassis Design Engineer</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="vertical-card-media">
+                            <img src="assets/ui/automotive.png" alt="Auto Assembly" class="vertical-card-img">
+                        </div>
+                    </div>
+
+                    <!-- Vertical Card 02 -->
+                    <div class="vertical-card reveal" id="vert-02">
+                        <div class="vertical-card-text">
+                            <div class="vertical-card-num">02</div>
+                            <h3 class="vertical-card-title">Electronics & Semiconductor EMS</h3>
+                            <p class="vertical-card-desc">Connecting certified PCB assembly managers, cleanroom operation heads, and surface mount technology (SMT) specialists with Electronic City facilities.</p>
+                            <div class="vertical-card-roles">
+                                <h4>Key Placements</h4>
+                                <ul>
+                                    <li>Director of Cleanroom Operations</li>
+                                    <li>SMT Assembly Manager</li>
+                                    <li>Electronics QA Lead</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="vertical-card-media">
+                            <img src="assets/ui/ems.png" alt="EMS Fab" class="vertical-card-img">
+                        </div>
+                    </div>
+
+                    <!-- Vertical Card 03 -->
+                    <div class="vertical-card reveal" id="vert-03">
+                        <div class="vertical-card-text">
+                            <div class="vertical-card-num">03</div>
+                            <h3 class="vertical-card-title">CNC & Precision Tooling Design</h3>
+                            <p class="vertical-card-desc">Mapping design heads for aerospace tooling, defense metal casting, high-tolerance CNC programming, and die fabrication in Peenya.</p>
+                            <div class="vertical-card-roles">
+                                <h4>Key Placements</h4>
+                                <ul>
+                                    <li>Chief Tooling Designer</li>
+                                    <li>CNC Production Director</li>
+                                    <li>Precision Machining Advisor</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="vertical-card-media">
+                            <img src="assets/ui/precision.png" alt="CNC Precision" class="vertical-card-img">
+                        </div>
+                    </div>
+
+                    <!-- Vertical Card 04 -->
+                    <div class="vertical-card reveal" id="vert-04">
+                        <div class="vertical-card-text">
+                            <div class="vertical-card-num">04</div>
+                            <h3 class="vertical-card-title">Smart Factory IoT & Production DX</h3>
+                            <p class="vertical-card-desc">Recruiting software and instrumentation directors to implement cloud industrial telemetry, robotics control software, and MES databases.</p>
+                            <div class="vertical-card-roles">
+                                <h4>Key Placements</h4>
+                                <ul>
+                                    <li>Chief Digital Officer - Factory DX</li>
+                                    <li>Industrial IoT Architect</li>
+                                    <li>Robotics Integration Lead</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="vertical-card-media">
+                            <img src="assets/ui/dx.png" alt="Smart Factory DX" class="vertical-card-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Placements Cases Carousel Section -->
+        <section class="cases-section reveal" id="cases">
+            <div class="cases-layout">
+                <div class="cases-text">
+                    <h2>Verified <span>Corridor Placements</span></h2>
+                    <p>Track record of leadership placements completed exclusively inside the Bengaluru-Hosur manufacturing loop. We connect certified factory directors and operations heads.</p>
+                    <div class="cases-controls">
+                        <button class="arrow-btn" id="carousel-prev-btn">&larr;</button>
+                        <button class="arrow-btn" id="carousel-next-btn">&rarr;</button>
+                    </div>
+                </div>
+
+                <div class="cases-carousel-container">
+                    <div class="cases-carousel" id="cases-carousel-track">
+                        <!-- Case 1 -->
+                        <div class="case-card reveal">
+                            <div class="case-card-top">
+                                <div class="case-tag">Plant Ops</div>
+                                <h3 class="case-title">Placed Plant Head - EV Motors</h3>
+                                <p class="case-meta">Placed candidate with 18 years of experience to manage a newly built EV powertrain factory. Supervised the scaling of SMT and assembly operations.</p>
+                            </div>
+                            <div class="case-footer">
+                                <span class="case-placed-at">HOSUR IND. HUB</span>
+                                <span class="case-arrow">&rarr;</span>
+                            </div>
+                        </div>
+
+                        <!-- Case 2 -->
+                        <div class="case-card reveal">
+                            <div class="case-card-top">
+                                <div class="case-tag">Precision</div>
+                                <h3 class="case-title">Placed VP of Machining & Tooling</h3>
+                                <p class="case-meta">Sourced a mechanical tooling veteran to direct high-precision CNC aerospace component design for a tier-1 defense manufacturer.</p>
+                            </div>
+                            <div class="case-footer">
+                                <span class="case-placed-at">PEENYA COMPLEX</span>
+                                <span class="case-arrow">&rarr;</span>
+                            </div>
+                        </div>
+
+                        <!-- Case 3 -->
+                        <div class="case-card reveal">
+                            <div class="case-card-top">
+                                <div class="case-tag">SMT EMS</div>
+                                <h3 class="case-title">Placed Director of SMT Operations</h3>
+                                <p class="case-meta">Recruited an electronics SMT manufacturing lead to oversee high-speed circuit card assembly lines for consumer electronics.</p>
+                            </div>
+                            <div class="case-footer">
+                                <span class="case-placed-at">JIGANI METRO</span>
+                                <span class="case-arrow">&rarr;</span>
+                            </div>
+                        </div>
+
+                        <!-- Case 4 -->
+                        <div class="case-card reveal">
+                            <div class="case-card-top">
+                                <div class="case-tag">Quality</div>
+                                <h3 class="case-title">Placed Quality Director (Six Sigma)</h3>
+                                <p class="case-meta">Placed a Six Sigma Black Belt certified director to lead quality assurance compliance checks for automobile components.</p>
+                            </div>
+                            <div class="case-footer">
+                                <span class="case-placed-at">BOMMASANDRA</span>
+                                <span class="case-arrow">&rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technique Loop Section -->
+        <section class="technique-section reveal" id="technique">
+            <div class="technique-layout">
+                <div class="technique-text">
+                    <h2>Rigorous <span>Factory Vetting</span></h2>
+                    <p>We do not rely on standard interviews. Our manufacturing partners visit candidate work sites, verify SMT assembly logs, audit ISO/TS quality certificates, and test leadership stance in safety-critical manufacturing environments.</p>
+                    <a href="#apply" class="cta-btn cta-contact" style="align-self: flex-start;">Learn Vetting Process</a>
+                </div>
+
+                <!-- Two vertical columns scrolling asynchronously in opposite directions -->
+                <div class="technique-loop-container">
+                    <!-- Left Column scrolling UP -->
+                    <div class="technique-column column-up">
+                        <div class="technique-card">
+                            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=80" alt="Tech 1" class="technique-card-img">
+                            <div class="technique-card-overlay">
+                                <h4>ISO Vetting</h4>
+                                <p>Quality Audit Registries Check</p>
+                            </div>
+                        </div>
+                        <div class="technique-card">
+                            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=400&q=80" alt="Tech 2" class="technique-card-img">
+                            <div class="technique-card-overlay">
+                                <h4>EHS Vetting</h4>
+                                <p>Accident-Free Plant Audits</p>
+                            </div>
+                        </div>
+                        <div class="technique-card">
+                            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=80" alt="Tech 1" class="technique-card-img">
+                            <div class="technique-card-overlay">
+                                <h4>ISO Vetting</h4>
+                                <p>Quality Audit Registries Check</p>
+                            </div>
+                        </div>
+                        <div class="technique-card">
+                            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=400&q=80" alt="Tech 2" class="technique-card-img">
+                            <div class="technique-card-overlay">
+                                <h4>EHS Vetting</h4>
+                                <p>Accident-Free Plant Audits</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column scrolling DOWN -->
+                    <div class="technique-column column-down">
+                        <div class="technique-card">
+                            <img src="https://images.unsplash.com/photo-1573161158121-91f8a56e7310?auto=format&fit=crop&w=400&q=80" alt="Tech 3" class="technique-card-img">
+                            <div class="technique-card-overlay">
+                                <h4>SMT Vetting</h4>
+                                <p>Electronics Yield Portfolio Review</p>
+                            </div>
+                        </div>
+                        <div class="technique-card">
+                            <img src="https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=400&q=80" alt="Tech 4" class="technique-card-img">
+                            <div class="technique-card-overlay">
+                                <h4>Lean Six Sigma</h4>
+                                <p>Plant Productivity Optimization Tests</p>
+                            </div>
+                        </div>
+                        <div class="technique-card">
+                            <img src="https://images.unsplash.com/photo-1573161158121-91f8a56e7310?auto=format&fit=crop&w=400&q=80" alt="Tech 3" class="technique-card-img">
+                            <div class="technique-card-overlay">
+                                <h4>SMT Vetting</h4>
+                                <p>Electronics Yield Portfolio Review</p>
+                            </div>
+                        </div>
+                        <div class="technique-card">
+                            <img src="https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=400&q=80" alt="Tech 4" class="technique-card-img">
+                            <div class="technique-card-overlay">
+                                <h4>Lean Six Sigma</h4>
+                                <p>Plant Productivity Optimization Tests</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us & pulsating Bengaluru-Hosur Map Section -->
+        <section class="about-section reveal" id="about">
+            <div class="about-layout">
+                <!-- SVG map representing regional hubs in Bengaluru-Hosur Corridor -->
+                <div class="about-map-container">
+                    <div class="map-wrapper">
+                        <svg class="india-map" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="boxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.02" />
+                                    <stop offset="100%" stop-color="var(--accent-purple)" stop-opacity="0.08" />
+                                </linearGradient>
+                                <pattern id="dotGrid" width="10" height="10" patternUnits="userSpaceOnUse">
+                                    <circle cx="1.5" cy="1.5" r="0.6" fill="var(--border)" opacity="0.65"/>
+                                </pattern>
+                            </defs>
+
+                            <!-- Modern Blueprint Dot Grid Backdrop -->
+                            <rect width="100" height="100" fill="url(#dotGrid)"/>
+
+                            <!-- Karnataka - Tamil Nadu State Boundary Line -->
+                            <path d="M 0,70 Q 50,68 100,63" fill="none" stroke="var(--accent-purple)" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.35"/>
+                            <text x="5" y="68" fill="var(--accent-purple)" font-size="2" opacity="0.45" font-family="var(--sans-font)" font-weight="600" letter-spacing="1">KA-TN STATE BORDER</text>
+
+                            <!-- Connecting NICE Infrastructure Expressway (Bidadi to Jigani/Bommasandra) -->
+                            <path d="M20,40 Q 30,48 39,58" fill="none" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="1,1.5" opacity="0.7"/>
+                            <text x="21" y="47" fill="var(--muted)" font-size="1.5" transform="rotate(25 21 47)" opacity="0.4" font-family="var(--sans-font)" font-weight="500">NICE ROAD LINK</text>
+
+                            <!-- Secondary connectivity paths -->
+                            <path d="M35,21 Q 48,32 59,45" fill="none" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="1,2" opacity="0.6"/>
+
+                            <!-- Glowing background layer for the main NH 44 corridor highway -->
+                            <path d="M30,10 L45,25 L50,45 L60,60 L75,75 L85,90" fill="none" stroke="var(--accent)" stroke-width="2.5" opacity="0.12" stroke-linecap="round"/>
+                            <path d="M30,10 L45,25 L50,45 L60,60 L75,75 L85,90" fill="none" stroke="var(--accent)" stroke-width="0.75" stroke-dasharray="4,4" stroke-linecap="round" class="highway-flow"/>
+
+                            <!-- Map Region Rectangles with Premium Obsidian Glass Styling -->
+                            <!-- Peenya zone (North West) -->
+                            <rect x="25" y="15" width="20" height="12" rx="2" fill="url(#boxGrad)" stroke="var(--accent)" stroke-width="0.4" stroke-dasharray="2,1" opacity="0.95"/>
+                            <text x="35" y="24" fill="var(--fg)" font-size="2" font-weight="700" text-anchor="middle" font-family="var(--sans-font)" opacity="0.6" letter-spacing="0.5">PEENYA ZONE</text>
+
+                            <!-- Jigani zone (South West) -->
+                            <rect x="30" y="52" width="18" height="12" rx="2" fill="url(#boxGrad)" stroke="var(--accent)" stroke-width="0.4" stroke-dasharray="2,1" opacity="0.95"/>
+                            <text x="39" y="61" fill="var(--fg)" font-size="2" font-weight="700" text-anchor="middle" font-family="var(--sans-font)" opacity="0.6" letter-spacing="0.5">JIGANI AREA</text>
+
+                            <!-- Electronic City / Bommasandra (South East) -->
+                            <rect x="48" y="38" width="22" height="14" rx="2" fill="url(#boxGrad)" stroke="var(--accent)" stroke-width="0.4" stroke-dasharray="2,1" opacity="0.95"/>
+                            <text x="59" y="49" fill="var(--fg)" font-size="2" font-weight="700" text-anchor="middle" font-family="var(--sans-font)" opacity="0.6" letter-spacing="0.5">E-CITY / BOM</text>
+
+                            <!-- Hosur zone (TN Border South) -->
+                            <rect x="68" y="70" width="20" height="15" rx="2" fill="url(#boxGrad)" stroke="var(--accent-purple)" stroke-width="0.4" stroke-dasharray="2,1" opacity="0.95"/>
+                            <text x="78" y="82" fill="var(--fg)" font-size="2" font-weight="700" text-anchor="middle" font-family="var(--sans-font)" opacity="0.6" letter-spacing="0.5">HOSUR HUB</text>
+
+                            <!-- Regional Text Geography Overlays -->
+                            <text x="50" y="7" fill="var(--fg)" font-size="2.5" font-family="var(--sans-font)" font-weight="600" opacity="0.25" text-anchor="middle" letter-spacing="1.5">BENGALURU CORRIDOR CORE</text>
+                            <text x="80" y="93" fill="var(--fg)" font-size="2.5" font-family="var(--sans-font)" font-weight="600" opacity="0.25" text-anchor="middle" letter-spacing="1.5">HOSUR INDUSTRIAL (TN)</text>
+
+                            <!-- Decorative Radar / Compass Graphic -->
+                            <g transform="translate(85, 20)" opacity="0.3">
+                                <circle r="6" fill="none" stroke="var(--border)" stroke-width="0.4"/>
+                                <circle r="3" fill="none" stroke="var(--border)" stroke-width="0.4" stroke-dasharray="1,1"/>
+                                <line x1="-8" y1="0" x2="8" y2="0" stroke="var(--border)" stroke-width="0.4"/>
+                                <line x1="0" y1="-8" x2="0" y2="8" stroke="var(--border)" stroke-width="0.4"/>
+                                <text x="0" y="-9" fill="var(--muted)" font-size="1.5" text-anchor="middle" font-weight="700">N</text>
+                            </g>
+
+                            <!-- Decorative Map Scale Bar -->
+                            <g transform="translate(10, 91)" opacity="0.45">
+                                <line x1="0" y1="0" x2="16" y2="0" stroke="var(--fg)" stroke-width="0.65"/>
+                                <line x1="0" y1="-1.5" x2="0" y2="1.5" stroke="var(--fg)" stroke-width="0.65"/>
+                                <line x1="8" y1="-1.5" x2="8" y2="1.5" stroke="var(--fg)" stroke-width="0.65"/>
+                                <line x1="16" y1="-1.5" x2="16" y2="1.5" stroke="var(--fg)" stroke-width="0.65"/>
+                                <text x="8" y="-3" fill="var(--fg)" font-size="1.8" text-anchor="middle" font-family="var(--sans-font)" font-weight="500">10 KM</text>
+                            </g>
+                        </svg>
+
+                        <!-- Pulsating Spots on Local Corridor Map -->
+                        <div class="map-spot" id="spot-peenya" onclick="showHubInfo('peenya')">
+                            <div class="spot-inner"></div>
+                            <div class="spot-label">Peenya Hub</div>
+                        </div>
+                        <div class="map-spot" id="spot-bidadi" onclick="showHubInfo('bidadi')">
+                            <div class="spot-inner"></div>
+                            <div class="spot-label">Bidadi / West</div>
+                        </div>
+                        <div class="map-spot" id="spot-ecity" onclick="showHubInfo('ecity')">
+                            <div class="spot-inner"></div>
+                            <div class="spot-label">Bommasandra / EC</div>
+                        </div>
+                        <div class="map-spot" id="spot-jigani" onclick="showHubInfo('jigani')">
+                            <div class="spot-inner"></div>
+                            <div class="spot-label">Jigani</div>
+                        </div>
+                        <div class="map-spot" id="spot-attibele" onclick="showHubInfo('attibele')">
+                            <div class="spot-inner"></div>
+                            <div class="spot-label">Attibele / Border</div>
+                        </div>
+                        <div class="map-spot" id="spot-hosur" onclick="showHubInfo('hosur')">
+                            <div class="spot-inner"></div>
+                            <div class="spot-label">Hosur Main Hub</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-text reveal">
+                    <h2>Corridor <span>Local Vetting</span></h2>
+                    <p>Our search consultants map talent exclusively across the Karnataka-Tamil Nadu manufacturing boundary. With partners stationed directly in Bommasandra and Hosur, we physically inspect plant sites to source leading operators.</p>
+                    <p id="hub-details-box" style="font-style: italic; color: var(--accent); min-height: 50px;">Click any pulsating corridor coordinate to view active plant operations mandates.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-num">180+</span>
+                            <span class="stat-label">Placed Factory Leads</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">18</span>
+                            <span class="stat-label">Corridor Partners</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">100%</span>
+                            <span class="stat-label">Manufacturing Focus</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Industry Insights Section -->
+        <section class="news-section reveal" id="news">
+            <div class="news-layout">
+                <div class="news-header">
+                    <h2>Corridor <span>Insights</span></h2>
+                    <p>Read about our latest placement announcements, new plant setup mandates, and industrial automation policies.</p>
+                </div>
+                <div class="news-list">
+                    <a href="#news" class="news-row reveal">
+                        <div class="news-row-left">
+                            <span class="news-date">2026.05.15</span>
+                            <span class="news-category">New Mandates</span>
+                            <span class="news-title">Now Active: Plant Head search for upcoming EV Battery facility in Hosur</span>
+                        </div>
+                        <span class="news-arrow">&rarr;</span>
+                    </a>
+                    <a href="#news" class="news-row reveal">
+                        <div class="news-row-left">
+                            <span class="news-date">2026.03.30</span>
+                            <span class="news-category">EMS Trends</span>
+                            <span class="news-title">Electronic City PCB assemblers report a 35% increase in automated SMT line setup</span>
+                        </div>
+                        <span class="news-arrow">&rarr;</span>
+                    </a>
+                    <a href="#news" class="news-row reveal">
+                        <div class="news-row-left">
+                            <span class="news-date">2026.03.23</span>
+                            <span class="news-category">Announcements</span>
+                            <span class="news-title">Fortis consolidates vetting offices in Bommasandra Industrial Area</span>
+                        </div>
+                        <span class="news-arrow">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Large Banner Recruit Section -->
+        <section class="recruit-section">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80" alt="Recruit" class="recruit-bg-img">
+            <div class="recruit-content">
+                <div class="recruit-banner">Join The Network</div>
+                <p class="recruit-message">"Great products are built by verified plant managers." Verify your quality certifications and unlock premium corridor mandates.</p>
+                <a href="#apply" class="cta-btn cta-entry" style="padding: 1.2rem 3rem;">Begin Onboarding</a>
+            </div>
+        </section>
+
+        <!-- Candidate & Partner Crosstalk Roundtable Section -->
+        <section class="crosstalk-section reveal" id="crosstalk">
+            <div class="crosstalk-header">
+                <h2>Factory Floor <span>Crosstalks</span></h2>
+                <p>Listen to dialogues between our search consultants and successfully placed plant operations directors.</p>
+            </div>
+            <div class="crosstalk-grid">
+                <!-- Crosstalk 1 -->
+                <div class="crosstalk-card reveal">
+                    <div class="crosstalk-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80" alt="Crosstalk 1" class="crosstalk-img">
+                    </div>
+                    <span class="crosstalk-num">TALK.01 - Plant Head Dialogue</span>
+                    <h3 class="crosstalk-title">Transitioning from Shop Floor to General Management</h3>
+                    <p class="crosstalk-desc">Placed Plant Head describes their journey shifting from daily line supervisor routines to directing operations worth 800 Crores in Hosur.</p>
+                    <a href="#apply" class="cta-btn cta-contact" style="align-self: flex-start; padding: 0.8rem 1.8rem; font-size: 0.75rem;">Read Dialogue Transcript</a>
+                </div>
+
+                <!-- Crosstalk 2 -->
+                <div class="crosstalk-card reveal">
+                    <div class="crosstalk-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="Crosstalk 2" class="crosstalk-img">
+                    </div>
+                    <span class="crosstalk-num">TALK.02 - Roundtable Discussion</span>
+                    <h3 class="crosstalk-title">Lean Vetting & Quality Compliance Metrics</h3>
+                    <p class="crosstalk-desc">Our Peenya and Bommasandra managing partners discuss how they assess Six Sigma Black Belt credentials and ISO compliance audits.</p>
+                    <a href="#apply" class="cta-btn cta-contact" style="align-self: flex-start; padding: 0.8rem 1.8rem; font-size: 0.75rem;">Read Roundtable Transcript</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3-Step Application Wizard Portal Section -->
+        <section class="apply-section reveal" id="apply">
+            <div class="apply-container">
+                <h2>Elite Talent Portal</h2>
+                <p>Complete the application wizard to transmit your CV and manufacturing qualifications to our executive search team.</p>
+
+                <!-- Wizard Progress Indicator -->
+                <div class="wizard-steps">
+                    <div class="wizard-progress-bar" id="wizard-progress"></div>
+                    <div class="wizard-step active" id="step-dot-1">1<span class="wizard-step-label">Niche</span></div>
+                    <div class="wizard-step" id="step-dot-2">2<span class="wizard-step-label">Details</span></div>
+                    <div class="wizard-step" id="step-dot-3">3<span class="wizard-step-label">Credentials</span></div>
+                </div>
+
+                <div id="network-contact-details" style="text-align: center; margin-bottom: 3rem; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.8;">
+                    <!-- Dynamically loaded from /api/contact -->
+                </div>
+
+                <form id="applicationForm" class="reveal" enctype="multipart/form-data">
+                    <!-- STEP 1: Target Position & Location Preferences -->
+                    <div class="form-step active" id="form-step-1">
+                        <div class="form-group">
+                            <label for="jobCategory">Job Category</label>
+                            <select id="jobCategory" name="jobCategory" required>
+                                <option value="" disabled selected>Select Job Category</option>
+                                <option value="Manufacturing & Operations">Manufacturing & Operations</option>
+                                <option value="Quality Assurance">Quality Assurance / Control</option>
+                                <option value="Plant & General Management">Plant & General Management</option>
+                                <option value="Industrial Automation & Robotics">Industrial Automation & Robotics</option>
+                                <option value="Supply Chain & Operations">Supply Chain & Operations</option>
+                                <option value="Mechanical & Tooling Design">Mechanical & Tooling Design</option>
+                                <option value="Electronics & SMT Assembly">Electronics & SMT Assembly</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="preferredLocation">Preferred Work Corridor Hub</label>
+                            <select id="preferredLocation" name="preferredLocation" required>
+                                <option value="" disabled selected>Select Corridor Zone</option>
+                                <option value="Bengaluru (Peenya)">Bengaluru (Peenya Hub)</option>
+                                <option value="Bengaluru (Bommasandra)">Bengaluru (Bommasandra Hub)</option>
+                                <option value="Bengaluru (Jigani)">Bengaluru (Jigani Hub)</option>
+                                <option value="Bengaluru (Nelamangala)">Bengaluru (Nelamangala Hub)</option>
+                                <option value="Bengaluru (Bidadi)">Bengaluru (Bidadi Hub)</option>
+                                <option value="Hosur (Industrial Area)">Hosur (Industrial Area Main)</option>
+                                <option value="Hosur (Shoolagiri)">Hosur (Shoolagiri Zone)</option>
+                                <option value="Attibele Border">Attibele / Karnataka Border</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="experienceYears">Years of Senior Experience</label>
+                            <input type="number" id="experienceYears" name="experienceYears" min="0" placeholder="e.g. 10" required>
+                        </div>
+                        <div class="wizard-nav-buttons">
+                            <button type="button" class="wizard-btn wizard-btn-next" onclick="navigateStep(2)">Next Step &rarr;</button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: Candidate Biography -->
+                    <div class="form-step" id="form-step-2">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" placeholder="e.g. Arjun Sharma" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="e.g. arjun@enterprise.in" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number (User ID)</label>
+                            <input type="tel" id="phone" name="phone" placeholder="e.g. +91 98XXX XXXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dob">Date of Birth (Password)</label>
+                            <input type="date" id="dob" name="dob" required>
+                        </div>
+                        <div class="wizard-nav-buttons">
+                            <button type="button" class="wizard-btn wizard-btn-prev" onclick="navigateStep(1)">&larr; Back</button>
+                            <button type="button" class="wizard-btn wizard-btn-next" onclick="navigateStep(3)">Next Step &rarr;</button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: Vetting Credentials & CV File -->
+                    <div class="form-step" id="form-step-3">
+                        <div class="form-group">
+                            <label for="educationalQualifications">Highest Qualification</label>
+                            <select id="educationalQualifications" name="educationalQualifications" required>
+                                <option value="" disabled selected>Select Qualification</option>
+                                <option value="Ph.D. / Doctorate">Ph.D. / Doctorate</option>
+                                <option value="Master's Degree (M.Tech, MBA, etc.)">Master's Degree (M.Tech, MBA, etc.)</option>
+                                <option value="Bachelor's Degree (B.Tech, B.E., etc.)">Bachelor's Degree (B.Tech, B.E., etc.)</option>
+                                <option value="Diploma / Certification">Diploma / Certification</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="specialization">Specialization</label>
+                            <select id="specialization" name="specialization" required>
+                                <option value="" disabled selected>Select Specialization</option>
+                                <option value="Mechanical / Automotive Design">Mechanical / Automotive Design</option>
+                                <option value="Electronics SMT Yield Engineering">Electronics SMT Yield Engineering</option>
+                                <option value="Industrial Robotics / Mechatronics">Industrial Robotics / Mechatronics</option>
+                                <option value="Lean Manufacturing & Quality audits">Lean Manufacturing & Quality audits</option>
+                                <option value="Supply Chain / Logistics">Supply Chain / Logistics</option>
+                                <option value="Other">Other (Specify in CV)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="previousWorkplace">Previous Workplace (Optional)</label>
+                            <input type="text" id="previousWorkplace" name="previousWorkplace" placeholder="e.g. Tata Motors, L&T Projects">
+                        </div>
+                        <div class="form-group">
+                            <label for="linkedInProfile">LinkedIn Profile URL (Optional)</label>
+                            <input type="url" id="linkedInProfile" name="linkedInProfile" placeholder="https://linkedin.com/in/username">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="resume">Upload CV / Credentials (PDF Preferred) (Optional)</label>
+                            <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx">
+                        </div>
+                        <div class="wizard-nav-buttons">
+                            <button type="button" class="wizard-btn wizard-btn-prev" onclick="navigateStep(2)">&larr; Back</button>
+                            <button type="submit" class="wizard-btn wizard-btn-next" style="background: var(--accent); color: #fff; border-color: var(--accent);">Transmit Application</button>
+                        </div>
+                    </div>
+                    <div id="form-status"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Detail Modal Overlay triggered by blueprints or nav actions -->
+        <div class="modal-overlay" id="detailModal" onclick="closeModal(event)">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <h3 class="modal-title" id="modalTitle">Structural Blueprint</h3>
+                <div class="modal-body" id="modalBody">
+                    Modal details text.
+                </div>
+                <a href="#apply" class="cta-btn cta-entry modal-cta" onclick="closeModal()">Apply for Roles</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Custom Footer Overhaul -->
+    <footer>
+        <div class="footer-layout">
+            <div class="footer-info">
+                <div class="logo-area">
+                    <a href="/" class="logo" style="font-size: 2.2rem;">FORTIS</a>
+                    <div class="logo-sub">Manufacturing Search</div>
+                </div>
+                <address class="footer-address">
+                    <h4>株式会社興栄コンサルタント / Fortis Manufacturing Search</h4>
+                    <p>Bengaluru Head Office: Jigani Industrial Area, Sector 2, Bengaluru, Karnataka</p>
+                    <p>Hosur Office Hub: Block 12, SIPCOT Industrial Complex II, Hosur, Tamil Nadu</p>
+                    <p>TEL. <a href="tel:0802742332">080-274-2332</a></p>
+                </address>
+                <div class="footer-sns">
+                    <a href="https://www.instagram.com/koei_consultant/" target="_blank" class="sns-link">Instagram</a>
+                    <a href="https://www.facebook.com/koeiconsultant/" target="_blank" class="sns-link">Facebook</a>
+                </div>
+            </div>
+
+            <!-- Complete Sitemap Index -->
+            <div class="footer-sitemap">
+                <div class="sitemap-col">
+                    <h4>Specialties</h4>
+                    <ul>
+                        <li><a href="#verticals">Automotive & EV</a></li>
+                        <li><a href="#verticals">Electronics EMS</a></li>
+                        <li><a href="#verticals">CNC Precision Tooling</a></li>
+                        <li><a href="#verticals">Factory DX Systems</a></li>
+                    </ul>
+                </div>
+                <div class="sitemap-col">
+                    <h4>Our Firm</h4>
+                    <ul>
+                        <li><a href="#about">Corridor Credentials</a></li>
+                        <li><a href="#about">Industrial Zones</a></li>
+                        <li><a href="#news">Insights & News</a></li>
+                    </ul>
+                </div>
+                <div class="sitemap-col">
+                    <h4>Careers Portal</h4>
+                    <ul>
+                        <li><a href="/portal">Applicant Login</a></li>
+                        <li><a href="/payment">Pay Placement Fee</a></li>
+                        <li><a href="#apply">Submit Credentials</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Fortis Manpower / KOEI Co., Ltd. All Rights Reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#about">Privacy Policy</a>
+                <a href="#about">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP, ScrollTrigger & ScrollToPlugin for hardware-accelerated smooth scrolls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    
+    <!-- jsPDF Library for Receipt Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    
+    <script>
+        // Custom Cursor Logic
+        const follower = document.querySelector('.cursor-follower');
+        const glow = document.querySelector('.cursor-glow');
+
+        document.addEventListener('mousemove', e => {
+            follower.style.opacity = '1';
+            glow.style.opacity = '0.08';
+            follower.style.left = e.clientX + 'px';
+            follower.style.top = e.clientY + 'px';
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+        document.querySelectorAll('a, button, select, input, .blueprint-hotspot, .verticals-nav-item, .news-row').forEach(el => {
+            el.addEventListener('mouseenter', () => follower.style.transform = 'translate(-50%, -50%) scale(3.5)');
+            el.addEventListener('mouseleave', () => follower.style.transform = 'translate(-50%, -50%) scale(1)');
+        });
+
+        // Skip Introduction Screen Logic
+        const introScreen = document.getElementById('hero-intro-screen');
+        const skipBtn = document.getElementById('skip-intro-btn');
+
+        // Automatically hide intro screen after 3.5 seconds
+        setTimeout(() => {
+            hideIntro();
+        }, 3800);
+
+        skipBtn.addEventListener('click', hideIntro);
+
+        function hideIntro() {
+            introScreen.classList.add('hidden');
+        }
+
+        // Initialize Lenis Smooth Scroll with optimized wheel dynamics
+        const lenis = new Lenis({
+            duration: 1.1,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            gestureOrientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 0.95, // Slightly gentler scrolling response
+            smoothTouch: false,
+            touchMultiplier: 1.5,
+            infinite: false,
+        });
+
+        // Integrate Lenis with GSAP ScrollTrigger
+        lenis.on('scroll', () => {
+            ScrollTrigger.update();
+        });
+
+        // Standard high-performance RAF loop using native browser timestamps
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // GSAP ScrollTrigger hardware-accelerated animations (smoother & faster)
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.utils.toArray('.reveal').forEach((el) => {
+            gsap.fromTo(el, 
+                { opacity: 0, y: 35 },
+                { 
+                    opacity: 1, 
+                    y: 0, 
+                    duration: 0.9, 
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 88%",
+                        toggleActions: "play none none none"
+                    }
+                }
+            );
+        });
+
+        // Smooth Scroll anchor navigation via Lenis
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    lenis.scrollTo(target, {
+                        offset: -80,
+                        duration: 1.2,
+                        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+                    });
+                }
+            });
+        });
+
+        // 10 Verticals Scroll-spy highlight logic
+        const sections = document.querySelectorAll('.vertical-card');
+        const navItems = document.querySelectorAll('.verticals-nav-item');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px -10% -60% 0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navItems.forEach(item => {
+                        if (item.getAttribute('href') === `#${id}`) {
+                            item.classList.add('active');
+                        } else {
+                            item.classList.remove('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        // Placements Horizontal Carousel Logic
+        const carousel = document.getElementById('cases-carousel-track');
+        const prevBtn = document.getElementById('carousel-prev-btn');
+        const nextBtn = document.getElementById('carousel-next-btn');
+        let scrollAmount = 0;
+
+        nextBtn.addEventListener('click', () => {
+            const cardWidth = document.querySelector('.case-card').offsetWidth + 32; // card + gap
+            const maxScroll = carousel.scrollWidth - carousel.offsetWidth;
+            scrollAmount = Math.min(scrollAmount + cardWidth, maxScroll);
+            carousel.style.transform = `translateX(-${scrollAmount}px)`;
+        });
+
+        prevBtn.addEventListener('click', () => {
+            const cardWidth = document.querySelector('.case-card').offsetWidth + 32;
+            scrollAmount = Math.max(scrollAmount - cardWidth, 0);
+            carousel.style.transform = `translateX(-${scrollAmount}px)`;
+        });
+
+        // Bengaluru-Hosur Corridor Map Hub details lookup
+        const hubDetails = {
+            peenya: "Peenya Industrial Area: India's largest micro-industrial hub. Currently mapping 15 CNC tooling design and machinery production heads.",
+            bidadi: "Bidadi / Nelamangala: Major automobile and heavy vehicle assembly zone. Active search for Plant Operations Directors.",
+            ecity: "Electronic City / Bommasandra: The semiconductor and EMS assembly core. Managing 12 active SMT yield and cleanroom manager mandates.",
+            jigani: "Jigani Industrial Hub: Focuses on EV battery packaging, automotive fabrication, and logistics operations.",
+            attibele: "Attibele / Border: Sourcing logistics, warehousing, and steel fabrication plant managers.",
+            hosur: "Hosur Industrial Complex: SIPCOT manufacturing core. Currently managing 22 active plant heads and automation director mandates."
+        };
+
+        function showHubInfo(hubKey) {
+            const details = hubDetails[hubKey];
+            if (details) {
+                document.getElementById('hub-details-box').innerHTML = `<strong>${hubKey.toUpperCase()} Active Search:</strong> ${details}`;
+            }
+        }
+
+        // Multi-Step Wizard Form Navigation and Validation
+        let currentStep = 1;
+
+        function navigateStep(targetStep) {
+            // Validate before moving forward
+            if (targetStep > currentStep) {
+                const currentFormStep = document.getElementById(`form-step-${currentStep}`);
+                const inputs = currentFormStep.querySelectorAll('input[required], select[required]');
+                let valid = true;
+                inputs.forEach(input => {
+                    if (!input.checkValidity()) {
+                        input.reportValidity();
+                        valid = false;
+                    }
+                });
+                if (!valid) return;
+            }
+
+            // Hide all steps
+            document.querySelectorAll('.form-step').forEach(step => step.classList.remove('active'));
+            // Show target step
+            document.getElementById(`form-step-${targetStep}`).classList.add('active');
+
+            // Update Progress Dots
+            document.querySelectorAll('.wizard-step').forEach((dot, idx) => {
+                const dotIdx = idx + 1;
+                if (dotIdx < targetStep) {
+                    dot.classList.add('completed');
+                    dot.classList.remove('active');
+                } else if (dotIdx === targetStep) {
+                    dot.classList.add('active');
+                    dot.classList.remove('completed');
+                } else {
+                    dot.classList.remove('active', 'completed');
+                }
+            });
+
+            // Update Progress Line Width
+            const progressPct = ((targetStep - 1) / 2) * 100;
+            document.getElementById('wizard-progress').style.width = `${progressPct}%`;
+
+            currentStep = targetStep;
+        }
+
+        // Form submission & PDF receipt logic
+        const form = document.getElementById('applicationForm');
+        const status = document.getElementById('form-status');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            status.textContent = 'Encrypting & Transmitting Resume...';
+            status.style.color = 'var(--text-secondary)';
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch('/api/candidates/apply', {
+                    method: 'POST',
+                    body: formData, 
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    status.textContent = result.message;
+                    status.style.color = 'var(--fg)';
+
+                    // Generate PDF Receipt
+                    const appIdMatch = result.message.match(/FRT-\d+/);
+                    const appId = appIdMatch ? appIdMatch[0] : 'Unknown';
+                    const applicantName = document.getElementById('fullName').value;
+
+                    try {
+                        const { jsPDF } = window.jspdf;
+                        const doc = new jsPDF();
+                        
+                        doc.setFont("helvetica", "bold");
+                        doc.setFontSize(22);
+                        doc.text("FORTIS HUMAN RESOURCES INDIA", 20, 30);
+                        
+                        doc.setFontSize(16);
+                        doc.setFont("helvetica", "normal");
+                        doc.text("Application Receipt", 20, 50);
+                        
+                        doc.setFontSize(12);
+                        doc.text(`Name: ${applicantName}`, 20, 70);
+                        doc.text(`Application Number: ${appId}`, 20, 80);
+                        doc.text(`Date: ${new Date().toLocaleDateString()}`, 20, 90);
+                        
+                        doc.setFontSize(10);
+                        doc.setTextColor(100);
+                        doc.text("Please keep this Application Number safe. You will need it to pay your", 20, 110);
+                        doc.text("consultancy fee upon successful job placement.", 20, 115);
+
+                        doc.save(`Fortis_Application_${appId}.pdf`);
+                    } catch(e) {
+                        console.error('Failed to generate PDF', e);
+                    }
+
+                    form.reset();
+                    navigateStep(1);
+                } else {
+                    status.textContent = result.error || 'Transmission Failed.';
+                    status.style.color = '#ff4545';
+                }
+            } catch (error) {
+                status.textContent = 'Server Connectivity Offline.';
+                status.style.color = '#ff4545';
+            }
+        });
+
+        // Modal triggers data
+        const modalData = {
+            automotive: {
+                title: "Automotive & EV Assembly",
+                content: "Sourcing leaders who oversee chassis assembly, powertrain engineering, EV battery packaging, and robotic welding lanes in Hosur and Jigani hubs."
+            },
+            precision: {
+                title: "Precision Machining & Tooling",
+                content: "Mapping design heads for aerospace tooling, defense metal casting, high-tolerance CNC programming, and die fabrication in Peenya."
+            },
+            systems: {
+                title: "Plant Operations & Management",
+                content: "Focuses on Project Directors, Plant Managers, and Facilities operations heads in Bommasandra and Hosur industrial areas."
+            },
+            dx: {
+                title: "Smart Factory Production DX",
+                content: "Recruiting software and instrumentation directors to implement cloud industrial telemetry, robotics control software, and MES databases."
+            }
+        };
+
+        function openModal(itemKey) {
+            const data = modalData[itemKey];
+            if (data) {
+                document.getElementById('modalTitle').textContent = data.title;
+                document.getElementById('modalBody').innerHTML = `<p>${data.content}</p>`;
+                document.getElementById('detailModal').classList.add('active');
+                lenis.stop(); // Lock page scrolling
+            }
+        }
+
+        function closeModal(event) {
+            if (!event || event.target === document.getElementById('detailModal') || event.target.classList.contains('modal-close') || event.target.tagName.toLowerCase() === 'a') {
+                document.getElementById('detailModal').classList.remove('active');
+                lenis.start(); // Unlock page scrolling
+            }
+        }
+
+        // Contact info loader
+        async function loadContactDetails() {
+            try {
+                const response = await fetch('/api/contact');
+                if (response.ok) {
+                    const data = await response.json();
+                    const container = document.getElementById('network-contact-details');
+                    if (data.email || data.phone || data.address) {
+                        container.innerHTML = `
+                            <p style="margin-bottom: 0.5rem;"><strong style="color: var(--text-primary);">Email:</strong> <a href="mailto:${data.email}" style="color: var(--accent); text-decoration: none;">${data.email}</a></p>
+                            <p style="margin-bottom: 0.5rem;"><strong style="color: var(--text-primary);">Phone:</strong> ${data.phone}</p>
+                            <p><strong style="color: var(--text-primary);">HQ Address:</strong> ${data.address}</p>
+                        `;
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to load contact details:', error);
+            }
+        }
+
+        loadContactDetails();
+    </script>
+</body>
+</html>

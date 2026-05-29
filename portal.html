@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortis HR - Applicant Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: oklch(98.5% 0.004 240); /* Soft light gray/white */
+            --bg-deep: oklch(96.5% 0.005 240);
+            --surface: oklch(100% 0 0 / 0.65); /* Frosted white glass */
+            --fg: oklch(15% 0.015 240); /* Deep charcoal text */
+            --muted: oklch(50% 0.01 240); /* Slate gray */
+            --border: oklch(0% 0 0 / 0.08); /* Soft hairline dark border */
+            --accent: oklch(58% 0.16 205); /* Electric Teal/Cyan */
+            --accent-purple: oklch(55% 0.18 285);
+            --glow-1: oklch(90% 0.1 280 / 0.15); 
+            --glow-2: oklch(92% 0.08 200 / 0.15);
+            --serif-font: 'Playfair Display', serif;
+            --sans-font: 'Inter', sans-serif;
+            --transition-smooth: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-medium: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            --glass-blur: blur(24px);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--sans-font);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Liquid Atmosphere */
+        .liquid-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: var(--bg);
+            overflow: hidden;
+            filter: url(#liquid-distort);
+            pointer-events: none;
+        }
+
+        .liquid-glow {
+            position: absolute;
+            width: 90vw;
+            height: 90vw;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.45;
+            animation: drift 25s infinite alternate ease-in-out;
+        }
+
+        .glow-1 { background: var(--glow-1); top: -20%; left: -10%; }
+        .glow-2 { background: var(--glow-2); bottom: -20%; right: -10%; animation-delay: -7s; }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            50% { transform: translate(12%, 8%) rotate(25deg) scale(1.15); }
+            100% { transform: translate(-8%, 12%) rotate(-25deg) scale(0.9); }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .glass-box {
+            background: var(--surface);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3rem;
+            transition: var(--transition-medium);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+        }
+
+        .glass-box:hover {
+            border-color: rgba(0,0,0,0.15);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.04);
+        }
+
+        .login-box {
+            max-width: 450px;
+            margin: 5rem auto;
+            text-align: center;
+        }
+
+        h1, h2, h3, h4 { font-family: var(--serif-font); font-weight: 400; margin-bottom: 1.5rem; }
+
+        .form-group { margin-bottom: 1.5rem; text-align: left; }
+        label { display: block; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem; }
+
+        input, select, textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.02);
+            border: 1px solid var(--border);
+            color: var(--fg);
+            padding: 1.1rem;
+            border-radius: 12px;
+            font-family: var(--sans-font);
+            font-size: 0.9rem;
+            transition: var(--transition-medium);
+            color-scheme: light;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+            outline: none;
+            background: rgba(0, 0, 0, 0.04);
+        }
+
+        select option {
+            background-color: #ffffff;
+            color: var(--fg);
+        }
+
+        .btn {
+            padding: 1.1rem 2.5rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-medium);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary { 
+            background: var(--fg); 
+            color: var(--bg); 
+        }
+        
+        .btn-primary:hover { 
+            background: #000;
+            color: #fff;
+            transform: translateY(-2px); 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08); 
+        }
+        
+        .btn-outline { 
+            background: transparent; 
+            border: 1px solid var(--border); 
+            color: var(--fg); 
+        }
+        
+        .btn-outline:hover { 
+            border-color: var(--fg);
+            background: rgba(0, 0, 0, 0.03); 
+        }
+
+        /* Status Badge */
+        .status-badge {
+            padding: 0.5rem 1.2rem;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(0, 0, 0, 0.04);
+            color: var(--fg);
+            border: 1px solid var(--border);
+        }
+
+        /* App Card */
+        .app-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-medium);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.01);
+        }
+
+        .app-card:hover { 
+            border-color: rgba(0,0,0,0.15);
+            background: rgba(255, 255, 255, 0.95);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+        }
+
+        /* Step Wizard */
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--border);
+            z-index: 1;
+        }
+
+        .step {
+            width: 42px;
+            height: 42px;
+            background: var(--bg-deep);
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            z-index: 2;
+            transition: var(--transition-medium);
+            color: var(--muted);
+        }
+
+        .step.active {
+            background: var(--surface);
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 15px oklch(58% 0.16 205 / 0.15);
+        }
+
+        .step.completed {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .step-content { display: none; }
+        .step-content.active { display: block; animation: stepFade 0.5s forwards cubic-bezier(0.16, 1, 0.3, 1); }
+
+        @keyframes stepFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 2rem 5%; }
+            .glass-box { padding: 2rem; }
+            .app-card { flex-direction: column; align-items: flex-start; gap: 2rem; }
+            .app-card div:last-child { align-items: flex-start !important; text-align: left !important; }
+            h2 { font-size: 2rem !important; }
+            .step-indicator { gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="liquid-container">
+        <div class="liquid-glow glow-1"></div>
+        <div class="liquid-glow glow-2"></div>
+    </div>
+
+    <!-- Liquid Filters -->
+    <svg style="position: absolute; width: 0; height: 0;" width="0" height="0">
+        <defs>
+            <filter id="liquid-distort">
+                <feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="3" seed="2" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="40" />
+            </filter>
+        </defs>
+    </svg>
+
+    <div class="container">
+        <!-- Login Screen -->
+        <div class="glass-box login-box" id="loginScreen">
+            <h2>Candidate Portal</h2>
+            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 2.5rem;">Secure Bengaluru-Hosur Corridor Access</p>
+            
+            <div class="form-group">
+                <label>User ID (Phone)</label>
+                <input type="tel" id="loginPhone" placeholder="+91 98XXX XXXXX">
+            </div>
+            <div class="form-group">
+                <label>Access Key (DOB)</label>
+                <input type="date" id="loginDob">
+            </div>
+            <button class="btn btn-primary" onclick="login()" style="width: 100%;">Authenticate & Enter</button>
+            <p id="loginError" style="color: #ff4444; font-size: 0.8rem; margin-top: 1rem;"></p>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div class="dashboard-box" id="dashboardScreen" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4rem;">
+                <div>
+                    <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--muted);">Candidate Network</div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 0;"><span id="userName">Applicant</span></h2>
+                </div>
+                <button class="btn btn-outline" onclick="logout()">Logout</button>
+            </div>
+
+            <div id="mainDashboardView">
+                <h3 style="font-size: 1.5rem; margin-bottom: 2rem;">Active Applications</h3>
+                <div id="applicationsList">
+                    <!-- Applications injected here -->
+                </div>
+
+                <button class="btn btn-primary" style="margin-top: 2rem; width: 100%;" onclick="startNewApplication()">+ Apply for Another Mandate</button>
+            </div>
+
+            <!-- Multi-Step Application Flow -->
+            <div id="applicationFlow" style="display: none;">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem;">
+                    <button class="btn btn-outline" style="padding: 0.5rem 1.5rem; font-size: 0.75rem;" onclick="cancelApplication()">← Back</button>
+                    <h3 style="margin-bottom: 0;">Application Wizard</h3>
+                </div>
+
+                <div class="step-indicator">
+                    <div class="step active" id="step1-btn">1</div>
+                    <div class="step" id="step2-btn">2</div>
+                    <div class="step" id="step3-btn">3</div>
+                </div>
+
+                <div class="glass-box">
+                    <!-- Step 1: Position -->
+                    <div class="step-content active" id="step1">
+                        <h4>Step 1: Specialty & Corridor Hub</h4>
+                        <p style="color: var(--muted); margin-bottom: 2rem; font-size: 0.9rem;">Select your operational category and target corridor zone.</p>
+                        <div class="form-group">
+                            <label>Target Specialty</label>
+                            <select id="newJobCategory">
+                                <option value="Manufacturing & Operations">Manufacturing & Operations</option>
+                                <option value="Quality Assurance">Quality Assurance / Control</option>
+                                <option value="Plant & General Management">Plant & General Management</option>
+                                <option value="Industrial Automation & Robotics">Industrial Automation & Robotics</option>
+                                <option value="Supply Chain & Operations">Supply Chain & Operations</option>
+                                <option value="Mechanical & Tooling Design">Mechanical & Tooling Design</option>
+                                <option value="Electronics & SMT Assembly">Electronics & SMT Assembly</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Corridor Hub</label>
+                            <select id="newJobLocation">
+                                <option value="Bengaluru (Peenya)">Bengaluru (Peenya Hub)</option>
+                                <option value="Bengaluru (Bommasandra)">Bengaluru (Bommasandra Hub)</option>
+                                <option value="Bengaluru (Jigani)">Bengaluru (Jigani Hub)</option>
+                                <option value="Bengaluru (Nelamangala)">Bengaluru (Nelamangala Hub)</option>
+                                <option value="Bengaluru (Bidadi)">Bengaluru (Bidadi Hub)</option>
+                                <option value="Hosur (Industrial Area)">Hosur (Industrial Area Main)</option>
+                                <option value="Hosur (Shoolagiri)">Hosur (Shoolagiri Zone)</option>
+                                <option value="Attibele Border">Attibele / Karnataka Border</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="nextStep(2)">Next Step &rarr;</button>
+                    </div>
+
+                    <!-- Step 2: Personal -->
+                    <div class="step-content" id="step2">
+                        <h4>Step 2: Experience Credentials</h4>
+                        <p style="color: var(--muted); margin-bottom: 2rem; font-size: 0.9rem;">Provide your latest work details.</p>
+                        <div class="form-group">
+                            <label>Current / Last Workplace</label>
+                            <input type="text" id="newOrg" placeholder="e.g. Toyota Kirloskar, TVS Motors">
+                        </div>
+                        <div class="form-group">
+                            <label>Total Years of Senior Experience</label>
+                            <input type="number" id="newExp" min="0" placeholder="e.g. 10">
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <button class="btn btn-outline" onclick="nextStep(1)">&larr; Back</button>
+                            <button class="btn btn-primary" onclick="nextStep(3)">Final Step &rarr;</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Upload -->
+                    <div class="step-content" id="step3">
+                        <h4>Step 3: Upload Vetted CV</h4>
+                        <p style="color: var(--muted); margin-bottom: 2rem; font-size: 0.9rem;">Upload your updated credentials portfolio.</p>
+                        <div class="form-group">
+                            <label>Resume / CV (PDF Preferred)</label>
+                            <input type="file" id="newResume" accept=".pdf,.doc,.docx">
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <button class="btn btn-outline" onclick="nextStep(2)">&larr; Back</button>
+                            <button class="btn btn-primary" style="background: var(--accent); color: #fff;" onclick="submitFullApplication()">Transmit Application</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = { phone: '', dob: '' };
+        let currentStep = 1;
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>"']/g, function(m) {
+                switch (m) {
+                    case '&': return '&amp;';
+                    case '<': return '&lt;';
+                    case '>': return '&gt;';
+                    case '"': return '&quot;';
+                    case "'": return '&#039;';
+                    default: return m;
+                }
+            });
+        }
+
+        async function login() {
+            const phone = document.getElementById('loginPhone').value.trim();
+            const dob = document.getElementById('loginDob').value;
+            const errorEl = document.getElementById('loginError');
+
+            if (!phone || !dob) {
+                errorEl.textContent = 'Please enter both your User ID (Phone) and Access Key (DOB).';
+                return;
+            }
+
+            errorEl.textContent = 'Authenticating...';
+            errorEl.style.color = 'var(--muted)';
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone, dob })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    currentUser = { phone, dob };
+                    document.getElementById('userName').textContent = escapeHTML(data.applications[0].name);
+                    renderApplications(data.applications);
+                    
+                    document.getElementById('loginScreen').style.display = 'none';
+                    document.getElementById('dashboardScreen').style.display = 'block';
+                } else {
+                    errorEl.textContent = data.error || 'Authentication failed';
+                    errorEl.style.color = '#ff4444';
+                }
+            } catch (e) {
+                errorEl.textContent = 'Server connection error.';
+                errorEl.style.color = '#ff4444';
+            }
+        }
+
+        function renderApplications(apps) {
+            const list = document.getElementById('applicationsList');
+            if(apps.length === 0) {
+                list.innerHTML = '<p style="color: var(--muted); text-align: center; padding: 2rem;">No applications found.</p>';
+                return;
+            }
+
+            list.innerHTML = apps.map(app => `
+                <div class="app-card">
+                    <div>
+                        <h4 style="font-size: 1.3rem; margin-bottom: 0.5rem;">${escapeHTML(app.category || 'General Application')}</h4>
+                        <div style="display: flex; gap: 1.5rem; color: var(--muted); font-size: 0.85rem;">
+                            <span>ID: ${escapeHTML(app.applicationNumber)}</span>
+                            <span>Location: ${escapeHTML(app.location)}</span>
+                        </div>
+                        <div style="margin-top: 1rem;"><span class="status-badge">${escapeHTML(app.status || 'Processing')}</span></div>
+                    </div>
+                    <div style="text-align: right; display: flex; flex-direction: column; gap: 0.8rem; align-items: flex-end;">
+                        <a href="/payment?appId=${escapeHTML(app.applicationNumber)}" class="btn btn-primary" style="padding: 0.6rem 1.5rem; font-size: 0.7rem;">Pay Fee</a>
+                        ${app.cv ? `<a href="${escapeHTML(app.cv)}" target="_blank" style="color: var(--muted); font-size: 0.75rem; text-decoration: underline;">Review Document</a>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function startNewApplication() {
+            document.getElementById('mainDashboardView').style.display = 'none';
+            document.getElementById('applicationFlow').style.display = 'block';
+            nextStep(1);
+        }
+
+        function cancelApplication() {
+            document.getElementById('applicationFlow').style.display = 'none';
+            document.getElementById('mainDashboardView').style.display = 'block';
+        }
+
+        function nextStep(step) {
+            document.querySelectorAll('.step-content').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active', 'completed'));
+            
+            document.getElementById(`step${step}`).classList.add('active');
+            
+            // Highlight steps
+            for(let i = 1; i <= 3; i++) {
+                const el = document.getElementById(`step${i}-btn`);
+                if(i < step) {
+                    el.classList.add('completed');
+                } else if(i === step) {
+                    el.classList.add('active');
+                }
+            }
+            currentStep = step;
+        }
+
+        async function submitFullApplication() {
+            const category = document.getElementById('newJobCategory').value;
+            const location = document.getElementById('newJobLocation').value;
+            const fileInput = document.getElementById('newResume');
+
+            if(!fileInput.files[0]) {
+                alert('Please upload a CV/resume to complete the application.');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('resume', fileInput.files[0]);
+            formData.append('phone', currentUser.phone);
+            formData.append('dob', currentUser.dob);
+            formData.append('jobCategory', category);
+            formData.append('preferredLocation', location);
+
+            // Notify user of loading
+            const submitBtn = document.querySelector('#step3 .btn-primary:last-child');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Transmitting...';
+            submitBtn.disabled = true;
+
+            try {
+                const res = await fetch('/api/applicant/add-job', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if(res.ok) {
+                    alert('Success! Your application has been logged.');
+                    cancelApplication();
+                    login(); // refresh list
+                } else {
+                    const err = await res.json();
+                    alert('Error: ' + (err.error || 'Submission failed'));
+                }
+            } catch(e) {
+                alert('Critical submission error. Verify server is online.');
+            } finally {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        function logout() {
+            currentUser = { phone: '', dob: '' };
+            document.getElementById('dashboardScreen').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'block';
+            document.getElementById('loginPhone').value = '';
+            document.getElementById('loginDob').value = '';
+            document.getElementById('loginError').textContent = '';
+        }
+    </script>
+</body>
+</html>

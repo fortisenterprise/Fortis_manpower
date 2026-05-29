@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortis HR - Consultancy Fee Payment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: oklch(98.5% 0.004 240);
+            --bg-deep: oklch(96.5% 0.005 240);
+            --surface: oklch(100% 0 0 / 0.65);
+            --fg: oklch(15% 0.015 240);
+            --muted: oklch(50% 0.01 240);
+            --border: oklch(0% 0 0 / 0.08);
+            --accent: oklch(58% 0.16 205);
+            --serif-font: 'Playfair Display', serif;
+            --sans-font: 'Inter', sans-serif;
+            --transition-smooth: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-medium: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            --glass-border: var(--border);
+            --glass-blur: blur(24px);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--sans-font);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .payment-container {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            backdrop-filter: var(--glass-blur);
+            padding: 4rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            text-align: center;
+            transition: var(--transition-medium);
+        }
+
+        .payment-container:hover {
+            border-color: rgba(0,0,0,0.15);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+        }
+
+        h1 {
+            font-family: var(--serif-font);
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+
+        input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.02);
+            border: 1px solid var(--border);
+            padding: 1rem;
+            color: var(--fg);
+            font-family: var(--sans-font);
+            font-size: 1rem;
+            border-radius: 8px;
+            transition: var(--transition-medium);
+            color-scheme: light;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(0, 0, 0, 0.04);
+        }
+
+        .amount-display {
+            font-family: var(--serif-font);
+            font-size: 3rem;
+            margin: 2rem 0;
+            color: var(--fg);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1.2rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: var(--fg);
+            color: var(--bg);
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition-medium);
+        }
+
+        .btn:hover {
+            background: #000;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .secure-badge {
+            margin-top: 1.5rem;
+            font-size: 0.75rem;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .secure-badge svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <h1>Consultancy Fee</h1>
+        <p>Enter your Application ID to proceed with payment verification.</p>
+
+        <div class="amount-display" id="amountDisplay" style="display:none; margin-bottom: 1rem;">
+            ₹<span id="feeAmountText">0</span>
+        </div>
+
+        <div id="step1">
+            <div class="form-group">
+                <label for="appId">Application ID</label>
+                <input type="text" id="appId" placeholder="e.g. FRT-123456" required>
+            </div>
+
+            <button class="btn" id="lookupBtn" onclick="lookupFee()">Find Application & Pay</button>
+        </div>
+
+        <div id="step2" style="display: none;">
+            <p style="margin-bottom: 1rem; color: var(--muted);">Scan with any UPI App (GPay, PhonePe, Paytm)</p>
+            <div id="qrcode" style="display: flex; justify-content: center; margin-bottom: 1.5rem; background: #fff; padding: 1rem; border-radius: 8px; width: fit-content; margin-left: auto; margin-right: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.05);"></div>
+            
+            <div class="form-group">
+                <label for="utrNumber">Enter 12-Digit UTR / Transaction ID</label>
+                <input type="text" id="utrNumber" placeholder="e.g. 312345678901" required>
+            </div>
+
+            <button class="btn" onclick="submitUTR()">Verify Payment</button>
+            <button class="btn" style="background: transparent; border: 1px solid var(--border); color: var(--muted); margin-top: 1rem;" onclick="goBack()">Cancel</button>
+        </div>
+
+        <div class="secure-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+            Direct UPI Bank Transfer Verification
+        </div>
+    </div>
+
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        const UPI_ID = '7204126367@airtel'; // Recipient UPI address
+        let currentAppId = '';
+        let currentFee = 0;
+
+        window.onload = () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const autoAppId = urlParams.get('appId');
+            if (autoAppId) {
+                document.getElementById('appId').value = autoAppId;
+                lookupFee();
+            }
+        };
+
+        async function lookupFee() {
+            const appId = document.getElementById('appId').value.trim().toUpperCase();
+            if(!appId || !appId.startsWith('FRT-')) {
+                alert("Please enter a valid Application ID starting with FRT-");
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/payment/lookup/' + appId);
+                const data = await response.json();
+                
+                if(!response.ok) {
+                    alert(data.error || 'Failed to lookup application.');
+                    return;
+                }
+
+                if(!data.feeAmount) {
+                    alert('Your Consultancy Fee has not been generated yet. Please contact the administrator.');
+                    return;
+                }
+
+                currentAppId = appId;
+                currentFee = data.feeAmount;
+
+                document.getElementById('feeAmountText').innerText = currentFee.toLocaleString('en-IN');
+                document.getElementById('amountDisplay').style.display = 'block';
+                
+                generateQR();
+                
+            } catch(e) {
+                alert('Server connectivity offline. Please run the server.');
+            }
+        }
+
+        function generateQR() {
+            const upiString = `upi://pay?pa=${UPI_ID}&pn=Fortis%20HR&am=${currentFee}&cu=INR&tn=Fee%20${currentAppId}`;
+
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('step2').style.display = 'block';
+
+            document.getElementById('qrcode').innerHTML = '';
+            
+            new QRCode(document.getElementById("qrcode"), {
+                text: upiString,
+                width: 200,
+                height: 200,
+                colorDark : "#000000",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+        }
+
+        function goBack() {
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('step1').style.display = 'block';
+            document.getElementById('amountDisplay').style.display = 'none';
+            document.getElementById('utrNumber').value = '';
+        }
+
+        async function submitUTR() {
+            const utr = document.getElementById('utrNumber').value.trim();
+            if(!utr || utr.length !== 12 || isNaN(utr)) {
+                alert("Please enter a valid 12-digit numeric UTR number.");
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/payment/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ appId: currentAppId, utr })
+                });
+
+                const data = await response.json();
+                if(data.success) {
+                    alert('Payment Submitted Successfully! Our team will verify the transaction and confirm your placement.');
+                    window.location.href = '/';
+                } else {
+                    alert(data.error || 'Failed to submit payment details.');
+                }
+            } catch (error) {
+                alert('Server connection error. Please try again.');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+
+  <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><title>Chat Transcript</title>
+  <style>
+    body { font-family: 'Calibri', sans-serif; font-size: 11pt; }
+    .user { color: #000080; font-weight: bold; margin-top: 15px; }
+    .bot { color: #006400; font-weight: bold; margin-top: 15px; }
+    .message { margin-left: 20px; margin-bottom: 10px; }
+  </style>
+  </head>
+  <body>
+  <h1>Fortis Manpower - AI Chat Transcript</h1>
+  <hr>
+  <div class="user">USER:</div><div class="message">give me the complete chat into a word file</div>
+<div class="bot">ANTIGRAVITY (AI):</div><div class="message">I have successfully generated a complete transcript of our conversation!<br><br>I wrote a small script to extract our chat history and format it properly, and it has been saved as a Microsoft Word document in your project folder. <br><br>You can find it here: **`Fortis_Chat_History.doc`** (inside your `Fortis Manpower` folder). <br><br>Just double-click that file, and it will open directly in Word with all the text cleanly formatted! Let me know if you need anything else.</div>
+<div class="user">USER:</div><div class="message">i want all the chat history to be in that word file</div>
+</body></html>

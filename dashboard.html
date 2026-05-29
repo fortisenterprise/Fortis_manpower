@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortis HR - Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: oklch(98.5% 0.004 240);
+            --bg-deep: oklch(96.5% 0.005 240);
+            --surface: oklch(100% 0 0 / 0.65);
+            --fg: oklch(15% 0.015 240);
+            --muted: oklch(50% 0.01 240);
+            --border: oklch(0% 0 0 / 0.08);
+            --accent: oklch(58% 0.16 205);
+            --accent-purple: oklch(55% 0.18 285);
+            --glow-1: oklch(90% 0.1 280 / 0.15); 
+            --glow-2: oklch(92% 0.08 200 / 0.15);
+            --serif-font: 'Playfair Display', serif;
+            --sans-font: 'Inter', sans-serif;
+            --transition-smooth: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-medium: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            --glass-border: var(--border);
+            --glass-blur: blur(24px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--sans-font);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            padding: 5%;
+        }
+
+        header {
+            margin-bottom: 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 2rem;
+        }
+
+        h1 {
+            font-family: var(--serif-font);
+            font-size: 3rem;
+            font-weight: 400;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .dashboard-container {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            backdrop-filter: var(--glass-blur);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            padding: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(0, 0, 0, 0.01);
+            color: var(--muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+            font-size: 0.95rem;
+        }
+
+        tr {
+            transition: var(--transition-medium);
+        }
+
+        tr:hover {
+            background: rgba(0, 0, 0, 0.01);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.04);
+            color: var(--fg);
+            border: 1px solid var(--border);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 5rem;
+            color: var(--muted);
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: var(--fg);
+            color: var(--bg);
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-medium);
+        }
+
+        .btn:hover {
+            background: #000;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-danger {
+            background: #ff3b30;
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            background: #e02d22;
+            box-shadow: 0 5px 15px rgba(255, 59, 48, 0.25);
+        }
+
+        .expandable-row {
+            cursor: pointer;
+        }
+
+        .details-row {
+            display: none;
+            background: rgba(0, 0, 0, 0.005);
+        }
+
+        .details-content {
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .details-group h4 {
+            font-size: 0.75rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .details-group p {
+            font-size: 0.95rem;
+        }
+
+        select.status-select {
+            background: rgba(0, 0, 0, 0.02);
+            color: var(--fg);
+            border: 1px solid var(--border);
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            outline: none;
+        }
+
+        select.status-select option {
+            background: #fff;
+            color: var(--fg);
+        }
+
+        #toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .toast {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--fg);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            backdrop-filter: blur(10px);
+            font-size: 0.9rem;
+            transform: translateX(120%);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success { border-left: 4px solid #4cd964; }
+        .toast.error { border-left: 4px solid #ff3b30; }
+        .toast.info { border-left: 4px solid #0a84ff; }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div>
+            <div class="subtitle">Secure Portal</div>
+            <h1>Executive Search Dashboard</h1>
+        </div>
+        <a href="/" class="btn">View Landing Page</a>
+    </header>
+
+    <div id="toast-container"></div>
+
+    <div class="dashboard-container" style="margin-bottom: 3rem; padding: 2rem;">
+        <h2 style="font-family: var(--serif-font); font-size: 2rem; margin-bottom: 1.5rem;">Contact Details Settings</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+            <div>
+                <label style="display: block; font-size: 0.75rem; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem;">Email</label>
+                <input type="email" id="contact-email" style="width: 100%; background: rgba(0,0,0,0.02); border: 1px solid var(--border); padding: 0.8rem; color: var(--fg); border-radius: 8px;" placeholder="contact@fortisindia.in">
+            </div>
+            <div>
+                <label style="display: block; font-size: 0.75rem; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem;">Phone</label>
+                <input type="text" id="contact-phone" style="width: 100%; background: rgba(0,0,0,0.02); border: 1px solid var(--border); padding: 0.8rem; color: var(--fg); border-radius: 8px;" placeholder="+91 80 4000 1234">
+            </div>
+            <div>
+                <label style="display: block; font-size: 0.75rem; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem;">Address</label>
+                <input type="text" id="contact-address" style="width: 100%; background: rgba(0,0,0,0.02); border: 1px solid var(--border); padding: 0.8rem; color: var(--fg); border-radius: 8px;" placeholder="UB City, Bengaluru">
+            </div>
+        </div>
+        <button class="btn" onclick="saveContactDetails()">Save Contact Details</button>
+        <span id="contact-status" style="margin-left: 1rem; font-size: 0.85rem; color: #4cd964; display: none;">Saved successfully!</span>
+    </div>
+
+    <div class="dashboard-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Candidate Name</th>
+                    <th>Contact Info</th>
+                    <th>Specialty</th>
+                    <th>Status</th>
+                    <th>Credentials</th>
+                </tr>
+            </thead>
+            <tbody id="candidate-list">
+                <tr>
+                    <td colspan="6" class="empty-state">Loading Candidates...</td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="text-align: center; margin-top: 1.5rem;">
+            <button id="load-more-btn" class="btn" style="display: none; padding: 0.8rem 2rem;" onclick="loadMoreCandidates()">Load More Candidates</button>
+        </div>
+    </div>
+
+    <script>
+        let currentLimit = 20;
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>"']/g, function(m) {
+                switch (m) {
+                    case '&': return '&amp;';
+                    case '<': return '&lt;';
+                    case '>': return '&gt;';
+                    case '"': return '&quot;';
+                    case "'": return '&#039;';
+                    default: return m;
+                }
+            });
+        }
+
+        async function loadCandidates() {
+            try {
+                const response = await fetch('/api/admin/candidates?limit=' + currentLimit);
+                const data = await response.json();
+                const tbody = document.getElementById('candidate-list');
+
+                if (data.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" class="empty-state">No candidates have applied yet.</td></tr>`;
+                    return;
+                }
+
+                // Count UTR frequencies to detect duplicates
+                const utrCounts = {};
+                data.forEach(c => {
+                    if (c.utrNumber && c.utrNumber.trim() !== '') {
+                        utrCounts[c.utrNumber] = (utrCounts[c.utrNumber] || 0) + 1;
+                    }
+                });
+
+                tbody.innerHTML = data.map(candidate => {
+                    const isDuplicate = candidate.utrNumber && utrCounts[candidate.utrNumber] > 1;
+                    const duplicateBadge = isDuplicate ? `<span style="background: #ff4444; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; margin-left: 10px; font-weight: bold;">⚠️ DUPLICATE UTR</span>` : '';
+
+                    return `
+                    <tr class="expandable-row" onclick="toggleDetails('${escapeHTML(candidate.id || candidate.applicationNumber)}')">
+                        <td style="color: var(--muted); font-size: 0.8rem;">
+                            ${new Date(candidate.timestamp).toLocaleDateString()}
+                        </td>
+                        <td>
+                            <div style="font-weight: 600;">${escapeHTML(candidate.name)}</div>
+                            <div style="color: var(--muted); font-size: 0.75rem;">${escapeHTML(candidate.applicationNumber || 'N/A')}</div>
+                        </td>
+                        <td>
+                            <div>${escapeHTML(candidate.email)}</div>
+                            <div style="color: var(--muted); font-size: 0.8rem;">${escapeHTML(candidate.phone)}</div>
+                        </td>
+                        <td><span class="badge">${escapeHTML(candidate.category)}</span></td>
+                        <td onclick="event.stopPropagation()">
+                            <select class="status-select" onchange="updateStatus('${escapeHTML(candidate.id || candidate.applicationNumber)}', this.value)">
+                                <option value="New" ${candidate.status === 'New' || !candidate.status ? 'selected' : ''}>New</option>
+                                <option value="Processing" ${candidate.status === 'Processing' ? 'selected' : ''}>Processing</option>
+                                <option value="Negotiating" ${candidate.status === 'Negotiating' ? 'selected' : ''}>Negotiating</option>
+                                <option value="Job Confirmed" ${candidate.status === 'Job Confirmed' ? 'selected' : ''}>Job Confirmed</option>
+                                <option value="Payment Pending Verification" ${candidate.status === 'Payment Pending Verification' ? 'selected' : ''}>Payment Pending Verification</option>
+                                <option value="Fee Paid" ${candidate.status === 'Fee Paid' ? 'selected' : ''}>Fee Paid</option>
+                                <option value="Rejected" ${candidate.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
+                            </select>
+                        </td>
+                        <td onclick="event.stopPropagation()">
+                            ${candidate.cv
+                            ? `<a href="${escapeHTML(candidate.cv)}" target="_blank" style="color: var(--accent); text-decoration: underline; font-size: 0.85rem;">View / Download</a>`
+                            : '<span style="color: var(--muted); font-size: 0.85rem;">No CV</span>'}
+                        </td>
+                    </tr>
+                    <tr id="details-${escapeHTML(candidate.id || candidate.applicationNumber)}" class="details-row">
+                        <td colspan="6" style="padding: 0;">
+                            <div class="details-content">
+                                <div>
+                                    <div class="details-group">
+                                        <h4>Preferred Corridor Zone</h4>
+                                        <p>${escapeHTML(candidate.location || '-')}</p>
+                                    </div>
+                                    <div class="details-group" style="margin-top: 1.5rem;">
+                                        <h4>Highest Qualification</h4>
+                                        <p>${escapeHTML(candidate.edu || '-')}</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="details-group">
+                                        <h4>Specialization</h4>
+                                        <p>${escapeHTML(candidate.spec || '-')}</p>
+                                    </div>
+                                    <div class="details-group" style="margin-top: 1.5rem;">
+                                        <h4>Previous Workplace</h4>
+                                        <p>${escapeHTML(candidate.prev || '-')}</p>
+                                    </div>
+                                    <div class="details-group" style="margin-top: 1.5rem;">
+                                        <h4>Payment UTR / TXN ID</h4>
+                                        <p style="font-family: monospace; color: #00aa55; font-weight: 600;">
+                                            ${escapeHTML(candidate.utrNumber || 'No payment recorded')}
+                                            ${duplicateBadge}
+                                        </p>
+                                    </div>
+                                    <div class="details-group" style="margin-top: 1.5rem;">
+                                        <h4>Consultancy Fee (₹)</h4>
+                                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                            <input type="number" id="fee-${escapeHTML(candidate.id || candidate.applicationNumber)}" value="${escapeHTML(candidate.feeAmount || '')}" placeholder="e.g. 15000" style="width: 120px; padding: 0.4rem; background: rgba(0,0,0,0.02); border: 1px solid var(--border); color: var(--fg); border-radius: 4px;">
+                                            <button class="btn" style="padding: 0.4rem 1rem; font-size: 0.7rem;" onclick="setFee('${escapeHTML(candidate.id || candidate.applicationNumber)}')">Set Fee</button>
+                                        </div>
+                                    </div>
+                                    <div style="margin-top: 2rem;">
+                                        <button class="btn btn-danger" onclick="deleteCandidate('${escapeHTML(candidate.id || candidate.applicationNumber)}')">Delete Application</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    `;
+                }).join('');
+
+                const loadMoreBtn = document.getElementById('load-more-btn');
+                if (data.length < currentLimit) {
+                    loadMoreBtn.style.display = 'none';
+                } else {
+                    loadMoreBtn.style.display = 'inline-block';
+                }
+            } catch (error) {
+                console.error(error);
+                document.getElementById('candidate-list').innerHTML = `<tr><td colspan="6" class="empty-state" style="color: #ff3b30;">Failed to load data. Ensure backend is running.</td></tr>`;
+            }
+        }
+
+        function loadMoreCandidates() {
+            currentLimit += 20;
+            loadCandidates();
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type} show`;
+            toast.innerHTML = message;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function toggleDetails(id) {
+            const el = document.getElementById('details-' + id);
+            el.style.display = el.style.display === 'table-row' ? 'none' : 'table-row';
+        }
+
+        async function updateStatus(id, newStatus) {
+            showToast('Updating status...', 'info');
+            try {
+                await fetch('/api/admin/candidates/' + id, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                showToast('Status updated successfully!', 'success');
+            } catch(e) {
+                showToast('Failed to update status.', 'error');
+            }
+        }
+
+        async function setFee(id) {
+            const feeAmount = document.getElementById('fee-' + id).value;
+            if(!feeAmount) {
+                showToast('Please enter a valid fee amount.', 'error');
+                return;
+            }
+            showToast('Setting fee...', 'info');
+            try {
+                const response = await fetch('/api/admin/candidates/' + id + '/fee', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ feeAmount })
+                });
+                if(response.ok) {
+                    showToast('Fee set successfully!', 'success');
+                } else {
+                    showToast('Failed to set fee.', 'error');
+                }
+            } catch(e) {
+                showToast('Failed to set fee.', 'error');
+            }
+        }
+
+        async function deleteCandidate(id) {
+            if(confirm('Are you sure you want to permanently delete this application?')) {
+                showToast('Deleting application...', 'info');
+                try {
+                    await fetch('/api/admin/candidates/' + id, { method: 'DELETE' });
+                    const mainRow = document.querySelector(`tr.expandable-row[onclick*="toggleDetails('${id}')"]`);
+                    const detailsRow = document.getElementById('details-' + id);
+                    if (mainRow) mainRow.remove();
+                    if (detailsRow) detailsRow.remove();
+                    showToast('Application deleted.', 'success');
+                } catch(e) {
+                    showToast('Failed to delete application.', 'error');
+                }
+            }
+        }
+
+        async function loadContactDetails() {
+            try {
+                const response = await fetch('/api/contact');
+                const data = await response.json();
+                document.getElementById('contact-email').value = data.email || '';
+                document.getElementById('contact-phone').value = data.phone || '';
+                document.getElementById('contact-address').value = data.address || '';
+            } catch (error) {
+                console.error('Failed to load contact details:', error);
+            }
+        }
+
+        async function saveContactDetails() {
+            const email = document.getElementById('contact-email').value;
+            const phone = document.getElementById('contact-phone').value;
+            const address = document.getElementById('contact-address').value;
+
+            try {
+                await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, phone, address })
+                });
+                
+                const status = document.getElementById('contact-status');
+                status.style.display = 'inline';
+                setTimeout(() => status.style.display = 'none', 3000);
+            } catch (error) {
+                alert('Failed to save contact details');
+            }
+        }
+
+        loadCandidates();
+        loadContactDetails();
+    </script>
+</body>
+</html>

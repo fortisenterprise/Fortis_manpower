@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortis HR India | Premier Executive Search</title>
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: oklch(10% 0.01 240);
+            --bg-deep: var(--bg);
+            --surface: oklch(15% 0.02 240 / 0.4);
+            --fg: oklch(98% 0.005 240);
+            --text-primary: var(--fg);
+            --muted: oklch(60% 0.01 240);
+            --text-secondary: var(--muted);
+            --border: oklch(100% 0 0 / 0.1);
+            --glass-border: var(--border);
+            --accent: oklch(70% 0.15 200);
+            --glow-1: oklch(60% 0.2 280 / 0.15);
+            --glow-2: oklch(70% 0.2 200 / 0.15);
+            --serif-font: 'Playfair Display', serif;
+            --sans-font: 'Inter', sans-serif;
+            --transition-smooth: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            --glass-blur: blur(24px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; 
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            font-family: var(--sans-font);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Liquid Atmosphere */
+        .liquid-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: var(--bg);
+            overflow: hidden;
+            filter: url(#liquid-distort);
+        }
+
+        .liquid-glow {
+            position: absolute;
+            width: 90vw;
+            height: 90vw;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.35;
+            animation: drift 20s infinite alternate ease-in-out;
+        }
+
+        .glow-1 { background: var(--glow-1); top: -20%; left: -10%; }
+        .glow-2 { background: var(--glow-2); bottom: -20%; right: -10%; animation-delay: -7s; }
+        .glow-3 { 
+            background: var(--accent); 
+            width: 40vw; height: 40vw; 
+            top: 40%; left: 30%; 
+            opacity: 0.1;
+            animation: drift 40s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            50% { transform: translate(15%, 10%) rotate(20deg) scale(1.1); }
+            100% { transform: translate(-10%, 15%) rotate(-20deg) scale(0.9); }
+        }
+
+        /* Custom Cursor */
+        .cursor-follower {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease-out;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.2s ease-out;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: var(--serif-font);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition-smooth);
+        }
+        
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: var(--serif-font);
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 400;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 650px;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: none;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-block;
+        }
+
+        .btn-primary { background: var(--text-primary); color: var(--bg); }
+        .btn-secondary { background: transparent; color: var(--text-primary); border: 1px solid var(--border); backdrop-filter: blur(10px); }
+
+        /* Kinetic Ticker */
+        .ticker-container {
+            width: 100vw;
+            overflow: hidden;
+            padding: clamp(2rem, 5vw, 5rem) 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .ticker-text {
+            display: inline-block;
+            font-family: var(--serif-font);
+            font-size: clamp(4rem, 15vw, 10rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.1);
+            animation: ticker-move linear;
+            animation-timeline: scroll(root);
+        }
+
+        @keyframes ticker-move {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* Bento Grid */
+        .services {
+            padding: 10rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .services-header { margin-bottom: 5rem; }
+        .services-header h2 { font-family: var(--serif-font); font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1.5rem; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: clamp(300px, 40vh, 350px);
+            gap: 1.5rem;
+        }
+
+        .card-1 { grid-column: span 8; }
+        .card-2 { grid-column: span 4; }
+        .card-3 { grid-column: span 4; }
+        .card-4 { grid-column: span 4; }
+        .card-5 { grid-column: span 4; }
+
+        .bento-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+        }
+
+        .bento-content {
+            padding: 2.5rem;
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+            width: 100%;
+        }
+
+        .bento-card img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            transition: var(--transition-smooth);
+            z-index: 1;
+        }
+
+        .bento-card:hover img { opacity: 0.6; transform: scale(1.05); }
+        .bento-card:hover { border-color: rgba(255, 255, 255, 0.4); transform: translateY(-8px); }
+
+        /* India Map Section */
+        .map-section {
+            padding: 10rem 5%;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 5rem;
+            position: relative;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .map-container {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3rem;
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .india-map {
+            width: 100%;
+            height: auto;
+            max-height: 600px;
+            fill: rgba(255, 255, 255, 0.05);
+            stroke: var(--border);
+            stroke-width: 0.5;
+        }
+
+        /* Testimonial Carousel */
+        .carousel-section { padding: 10rem 5%; }
+        .carousel-container {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 2rem 0;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+
+        .testimonial-card {
+            flex: 0 0 clamp(300px, 80vw, 450px);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: clamp(2rem, 5vw, 4rem);
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            scroll-snap-align: center;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Responsive Overrides */
+        @media (max-width: 992px) {
+            .services-grid { grid-template-columns: 1fr; grid-auto-rows: auto; display: grid; }
+            .bento-card { grid-column: span 1 !important; min-height: 350px; }
+            .hero h1 { font-size: 3.5rem; }
+            .map-section { grid-template-columns: 1fr; text-align: center; }
+            .testimonial-card { flex: 0 0 320px; }
+            .btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="liquid-container">
+        <div class="liquid-glow glow-1"></div>
+        <div class="liquid-glow glow-2"></div>
+        <div class="liquid-glow glow-3"></div>
+    </div>
+
+    <div class="cursor-follower"></div>
+    <div class="cursor-glow"></div>
+
+    <nav>
+        <div class="logo">FORTIS</div>
+        <div class="nav-links">
+            <a href="/portal">Applicant Login</a>
+            <a href="/payment">Pay Fee</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>India's Premier <br>Executive Search.</h1>
+            <p>Empowering the next generation of Indian enterprises with world-class leadership and specialized talent.</p>
+            <div class="hero-cta">
+                <a href="#services" class="btn btn-primary">Hire Talent</a>
+                <a href="#apply" class="btn btn-secondary">Join Network</a>
+            </div>
+        </section>
+
+        <div class="ticker-container">
+            <div class="ticker-text">
+                • BENGALURU • MUMBAI • DELHI NCR • HYDERABAD • PUNE • CHENNAI • GIFT CITY • BENGALURU • MUMBAI • DELHI NCR
+            </div>
+        </div>
+
+        <section class="services" id="services">
+            <div class="services-header">
+                <h2>Strategic Search</h2>
+                <p>Navigating the complex Indian talent landscape with precision.</p>
+            </div>
+            <div class="services-grid">
+                <div class="bento-card card-1">
+                    <img src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1200&q=80" alt="Heavy Manufacturing">
+                    <div class="bento-content">
+                        <h3>Heavy Manufacturing</h3>
+                        <p>Tier-one operations leadership for large-scale production facilities.</p>
+                    </div>
+                </div>
+                <div class="bento-card card-2">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="Automotive">
+                    <div class="bento-content">
+                        <h3>Automotive</h3>
+                        <p>Engineering talent for EV and traditional auto assembly.</p>
+                    </div>
+                </div>
+                <div class="bento-card card-3">
+                    <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80" alt="Logistics">
+                    <div class="bento-content">
+                        <h3>Logistics</h3>
+                        <p>Operational leaders for industrial supply chains.</p>
+                    </div>
+                </div>
+                <div class="bento-card card-4">
+                    <img src="https://images.unsplash.com/photo-1573161158121-91f8a56e7310?auto=format&fit=crop&w=800&q=80" alt="Management">
+                    <div class="bento-content">
+                        <h3>Management</h3>
+                        <p>Strategic P&L leaders for the 'Make in India' era.</p>
+                    </div>
+                </div>
+                <div class="bento-card card-5">
+                    <img src="https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=800&q=80" alt="Quality">
+                    <div class="bento-content">
+                        <h3>Quality Assurance</h3>
+                        <p>Certified QA/QC experts for high-precision manufacturing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="padding: 8rem 5% 4rem; text-align: center; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;">
+        Fortis Human Resources India - A Fortis Enterprise Company. &copy; 2026
+    </footer>
+
+    <script>
+        // Cursor Logic
+        const follower = document.querySelector('.cursor-follower');
+        const glow = document.querySelector('.cursor-glow');
+        document.addEventListener('mousemove', e => {
+            follower.style.left = e.clientX + 'px';
+            follower.style.top = e.clientY + 'px';
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+        document.querySelectorAll('a, button, .bento-card').forEach(el => {
+            el.addEventListener('mouseenter', () => follower.style.transform = 'translate(-50%, -50%) scale(4)');
+            el.addEventListener('mouseleave', () => follower.style.transform = 'translate(-50%, -50%) scale(1)');
+        });
+    </script>
+</body>
+</html>
