@@ -1,0 +1,13 @@
+# Exclude files from Google Cloud Build uploads
+.gcloudignore
+.git
+.gitignore
+node_modules/
+.env
+credentials.json
+uploads/
+*.pdf
+*.doc
+*.docx
+*.doc
+*.doc

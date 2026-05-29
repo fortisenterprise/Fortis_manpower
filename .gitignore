@@ -1,0 +1,16 @@
+# Dependency files
+node_modules/
+
+# Environment variables and secrets
+.env
+credentials.json
+
+# Local uploads
+uploads/
+*.pdf
+*.doc
+*.docx
+
+# OS files
+.DS_Store
+Thumbs.db
